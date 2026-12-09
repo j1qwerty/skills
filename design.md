@@ -321,6 +321,16 @@ The popup must:
 - never be cropped at the top, bottom, left, or right
 - reposition automatically when required
 
+### Collision-safe help and overlay positioning
+
+Use the shared InfoTip/Tooltip/Popover primitive, not an absolutely positioned child of a card or table. Short non-interactive help can open on hover and keyboard focus; the `?` button also supports click/tap for touch and keyboard users. Use a non-modal Popover for longer or interactive help. Provide an accessible name, appropriate tooltip description or expanded state, Escape dismissal, and click-outside dismissal for popovers. Do not put interactive controls in a tooltip.
+
+- Render floating content in a portal outside clipping ancestors (overflow hidden/auto/scroll, transformed containers, cards, table wrappers, sidebars and sheets). Inside a modal, use its approved overlay layer or portal container so focus trapping and stacking remain correct.
+- Use collision-aware placement (Radix collision handling or Floating UI flip/shift/size/autoUpdate equivalents). Treat the visible viewport as the collision boundary, maintain at least 8px edge padding, flip to an available side, then shift within the available space. Do not force left or right placement when there is insufficient space.
+- Constrain width to the available viewport (including narrow screens), wrap long text and unbroken strings; if longer help needs scrolling, use a popover with bounded height and internal scrolling. Recompute on scroll, resize, zoom and layout changes; close or hide when the anchor leaves view.
+- Use the shared overlay z-index tokens. Do not fix clipping by increasing z-index alone, disabling necessary overflow on a table, or introducing horizontal page scrolling.
+- Verify help near all four edges, inside scrollable tables/cards, dialogs/sheets, with keyboard and touch, at narrow viewport widths and in both themes.
+
 Do not use help popups for information that is already obvious.
 
 ---
@@ -606,6 +616,24 @@ Where appropriate, preserve:
 Prefer URL state for shareable/deep-linkable list state.
 
 Returning to a module should not unnecessarily reset the user's working context.
+
+### Shared collection controls
+
+Where a page or section displays a searchable collection, use a consistent compact toolbar and shared controls rather than ad hoc buttons. Include only controls that are relevant to the data.
+
+- Use recognizable icons from the application's shared icon set: filter (funnel), sort (arrow up/down or sort icon), reset (rotate counterclockwise), and clear individual values (x). Provide accessible names and collision-safe tooltips for icon-only controls; do not depend on icon or color alone.
+- Group search, filters, sort, reset and view controls consistently. Show active filter count or removable chips when useful, indicate current sort field/direction, and expose a clear reset control when defaults differ from current state.
+- Reset restores documented default search/filter/sort/date/page state for that collection, without deleting data, changing unrelated settings or resetting the selected view unless explicitly labeled. Reset pagination when criteria change. Use URL or local preference state where appropriate; avoid stale or conflicting controls.
+- Adapt the toolbar on narrow screens with wrapping, a filter sheet or compact accessible overflow menu; do not hide active criteria or primary actions.
+
+### Collection view modes
+
+Offer a compact shared view switch wherever alternative representations materially improve the workflow (tables/rows, lists, cards/grid, calendar for dated records, board for meaningful statuses, timeline where useful). Do not force multiple views on every page.
+
+- Use consistent icons such as List/Table, LayoutGrid, Calendar, Columns or Timeline with labels/tooltips and a visible selected state. Implement an accessible segmented control or equivalent with appropriate keyboard behavior and pressed/selected semantics.
+- Use one data source and the same permission rules, search/filter/sort criteria and record actions across views. Retain the user's working context, selected date range and applicable filters when switching; handle pagination/selection differences intentionally.
+- Persist the selected mode per page/section where appropriate (URL for shareable views, local preference for personal choices); choose the most useful default and provide a fallback for unsupported modes.
+- Ensure every mode has meaningful loading, empty and error states, responsive layout and access to record details. Calendar modes must use date-aware navigation; do not render irrelevant blank calendars. Test switches with active filters, empty results and narrow screens.
 
 ---
 
@@ -1009,7 +1037,9 @@ Before delivery verify:
 ### UX
 - logical workflows
 - first-login tour
-- contextual `?` help where needed
+- contextual `?` help where needed, including collision-safe portals, edge positioning, keyboard/touch and scroll-container checks
+- consistent filter, sort and reset icons, active state and accessible labels where applicable
+- useful view switches with preserved filters, permissions and responsive behavior where applicable
 - command palette when approved
 - breadcrumbs where useful
 - useful empty/loading/error states
