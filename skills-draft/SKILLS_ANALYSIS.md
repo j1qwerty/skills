@@ -35,9 +35,9 @@ Scope: all 103 tracked Markdown files (16 root, 5 under ignore, 82 unpacked Verc
 | qna.md | Keep personal Q&A prompt | Practical keywords, related concepts, alternatives and prerequisites; overlaps learning prompt but intentionally shorter. |
 | skills/react-analyse.md | Merge into gap-report checklist | Useful React audit categories. Avoid arbitrary component-size, memoization or file-count mandates; validate runtime evidence, React version compatibility and actual data risks. Add IndexedDB, offline and shared UI checks. |
 
-## Design update applied
+## Design update prepared in draft
 
-Commit [9d9b995](https://github.com/j1qwerty/skills/commit/9d9b995c4dd3bfe824b372700cf01000aee8a90f). Original design rules retained. Added to sections 11, 19 and 37: portal-based floating UI, collision flip/shift/size, viewport padding and reflow, modal stacking/focus, hover/focus/touch; shared filter/sort/reset controls, active states, compact responsive toolbars, useful view modes (table/list/cards/calendar/board/timeline) with preserved state/permissions, and edge-case verification. No ZIP updated. Static documentation change only.
+Commit [9d9b995](https://github.com/j1qwerty/skills/commit/9d9b995c4dd3bfe824b372700cf01000aee8a90f). Original design rules retained in the draft. Added to sections 11, 19 and 37: portal-based floating UI, collision flip/shift/size, viewport padding and reflow, modal stacking/focus, hover/focus/touch; shared filter/sort/reset controls, active states, compact responsive toolbars, useful view modes (table/list/cards/calendar/board/timeline) with preserved state/permissions, and edge-case verification. No ZIP updated. Static documentation change only. All future proposed skill changes and reports belong in skills-draft/; original files remain unchanged.
 
 ## Third-party Markdown references (82 files)
 
@@ -194,6 +194,6 @@ Prefer extending existing skills before creating duplicates. P0 = foundational; 
 ## Final status
 
 - 103/103 baseline Markdown files retrieved and reviewed at library level (16 root, 5 personal prompts, 75 React best-practice documents, 7 view-transition documents). Vendor rule files reviewed by category and applicability, not experimentally benchmarked or independently upstream-verified.
-- design.md updated on master; all original design principles preserved. No other skill source changed; recommendations await implementation.
+- skills-draft/design.md contains the proposed design update. The original root design.md is restored to its exact pre-analysis version. All original files are preserved; recommendations await approval.
 - No ZIP files opened, downloaded, extracted, modified or repackaged. No workflow execution or application runtime test was requested or performed.
 - Markdown is the canonical report. HTML is its presentation counterpart.
