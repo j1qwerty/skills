@@ -25,8 +25,22 @@ Scope: all 103 tracked Markdown files (16 root, 5 under ignore, 82 unpacked Verc
 | bot-page-content.md | Keep as optional integration | Version-specific launcher, CDN and evaluation endpoint; verify current package and terms when invoked, require approval before external data/LLM use, don't expose real API keys or confidential page content. |
 | taste-skill.md | Keep optional, not default | Anti-template design, design-system mapping, motion/density dials, redesign audit and preflight. Use for public/marketing UI when appropriate; design.md owns admin/business UI and conflicts. Avoid copying reference blocks blindly. |
 
+## Nested personal prompts (5 files)
+
+| Path below ignore/system_prompts/ | Disposition | Analysis |
+|---|---|---|
+| agent_refactor.md | Fold into code/gap skills | Good layer boundaries, dead-code cleanup. 300 lines and 20 files/folder are arbitrary caps; use complexity/cohesion and measured evidence instead. Do not refactor unrelated code. |
+| analyse-create.md | Optional new feature-reconstruction skill | Useful reverse-engineering and runnable reconstruction guide. Resolve contradiction between complete code and excerpts; redact secrets and respect licenses; document dependencies and verification rather than copying entire repositories. |
+| learn_system-prompt.md | Keep personal learning prompt | Detailed .NET/React/SQL learning, multiple approaches and interview preparation. Not an app-delivery skill; avoid forcing the full template for simple requests. |
+| qna.md | Keep personal Q&A prompt | Practical keywords, related concepts, alternatives and prerequisites; overlaps learning prompt but intentionally shorter. |
+| skills/react-analyse.md | Merge into gap-report checklist | Useful React audit categories. Avoid arbitrary component-size, memoization or file-count mandates; validate runtime evidence, React version compatibility and actual data risks. Add IndexedDB, offline and shared UI checks. |
+
+## Design update applied
+
+Commit [9d9b995](https://github.com/j1qwerty/skills/commit/9d9b995c4dd3bfe824b372700cf01000aee8a90f). Original design rules retained. Added to sections 11, 19 and 37: portal-based floating UI, collision flip/shift/size, viewport padding and reflow, modal stacking/focus, hover/focus/touch; shared filter/sort/reset controls, active states, compact responsive toolbars, useful view modes (table/list/cards/calendar/board/timeline) with preserved state/permissions, and edge-case verification. No ZIP updated. Static documentation change only.
+
 ## Review progress
 - Root file inventory and targeted content review complete.
-- Nested prompts and unpacked vendor references pending.
-- Design patch pending.
+- All five personal prompt files reviewed; unpacked vendor references in progress.
+- Design patch applied.
 - Lifecycle coverage and prioritized roadmap pending.
