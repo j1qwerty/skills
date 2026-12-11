@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skills review workspace</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><div><p class="eyebrow">Skills library / draft workspace</p><h1>Review skills</h1><p class="muted">Choose changes, refine them, and save to your local draft files.</p></div><div class="rounds"><label for="round">Review version</label><select id="round"></select><p id="baseline" class="muted small"></p></div></header>
+<main class="workspace">
+<aside class="sidebar" aria-label="Skill navigation"><div class="side-top"><div class="tabs" role="group" aria-label="Skill category"><button id="existing" aria-pressed="true">Existing skills</button><button id="proposed" aria-pressed="false">Suggested skills</button></div><label class="sr" for="search">Search skills</label><input id="search" type="search" placeholder="Find a skill…"><div id="progress" class="muted small"></div><progress id="meter" max="1" value="0"></progress><label class="filter"><input id="pending" type="checkbox"> Show pending only</label></div><nav id="skills"></nav></aside>
+<section class="main" aria-label="Selected skill"><div id="notice" role="status" aria-live="polite"></div><div id="detail"><p>Loading review…</p></div></section>
+</main>
+<footer>Local draft files only. Original root skills and ZIPs are untouched. Changes are not committed or pushed automatically.</footer>
+<script src="app.js" defer></script>
+</body></html>

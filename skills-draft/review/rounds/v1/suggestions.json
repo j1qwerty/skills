@@ -1,0 +1,1071 @@
+{
+  "version": 1,
+  "label": "Version 1",
+  "baseline": "295a5e063c02a17c3e410c3a7da0426a6fe6f295",
+  "skills": [
+    {
+      "id": "scope",
+      "file": "new-project-scope-skill.md",
+      "title": "Project scope",
+      "kind": "existing",
+      "related": [
+        "react-pnpm-skill.md",
+        "frontend-via-backend-skill.md",
+        "code-skill.md"
+      ],
+      "analysis": "Discovery, requirement state and approval gates are already strong. Sections 9–15 cover technical discovery, but do not define frontend-first execution or traceable acceptance IDs.",
+      "rejected": "Do not replace the existing discovery rounds or force a backend document for a local-only app.",
+      "suggestions": [
+        {
+          "id": "scope-1",
+          "title": "Phase gates",
+          "priority": "High",
+          "why": "Scope and React skill need a consistent starting point.",
+          "text": "For a new web app, default to a complete working React frontend with IndexedDB persistence and typed async repositories. Define the intended backend contract without implementing real APIs until frontend workflows are approved. Existing backend, Firebase, or another explicitly approved service overrides this default."
+        },
+        {
+          "id": "scope-2",
+          "title": "Traceable acceptance criteria",
+          "priority": "High",
+          "why": "Gap and test skills need stable requirements.",
+          "text": "Assign stable requirement and acceptance IDs to confirmed features, role permissions and workflow transitions. Record exclusions, unresolved decisions and phase-specific acceptance criteria; link implementation tasks and tests to the IDs."
+        },
+        {
+          "id": "scope-3",
+          "title": "Proposal handoff",
+          "priority": "Normal",
+          "why": "Separate approved requirements from commercial proposals.",
+          "text": "Offer proposal DOCX/PPTX deliverables only when requested; reuse confirmed scope, clearly mark assumptions, leave unknown prices and dates blank, and distinguish mockups from implemented screenshots."
+        }
+      ]
+    },
+    {
+      "id": "react",
+      "file": "react-pnpm-skill.md",
+      "title": "React + pnpm",
+      "kind": "existing",
+      "related": [
+        "new-project-scope-skill.md",
+        "skills-draft/design.md",
+        "frontend-via-backend-skill.md",
+        "code-skill.md"
+      ],
+      "analysis": "Stack, environment detection, optional Firebase and delivery are established. Persistence and phase-aware verification are missing as defaults.",
+      "rejected": "Do not add Redux, Dexie or a second query library solely to follow a generic pattern.",
+      "suggestions": [
+        {
+          "id": "react-1",
+          "title": "Local-first data contracts",
+          "priority": "High",
+          "why": "Persistent workflows should survive refresh without requiring a server.",
+          "text": "Default to IndexedDB for persistent domain data, typed asynchronous repository interfaces and versioned schema migrations. Dexie is optional. Use atomic multi-record writes, deterministic synthetic seed/reset, quota and failure handling, and test reload persistence. Use localStorage for small preferences only unless the project explicitly specifies otherwise."
+        },
+        {
+          "id": "react-2",
+          "title": "Phase-aware security",
+          "priority": "High",
+          "why": "Frontend role simulation is not a production security boundary.",
+          "text": "In frontend-only mode model permissions, validation and workflow rules in the repository/service layer and UI; label these simulated. Do not store real confidential data or claim server-enforced access. Real authorization and tenant isolation are required when a backend is approved."
+        },
+        {
+          "id": "react-3",
+          "title": "Delivery and checks",
+          "priority": "High",
+          "why": "Existing environment-specific delivery may conflict with user branch choices.",
+          "text": "Run relevant safe local lint, typecheck, tests and build before delivery; follow the agreed branch/PR/ZIP strategy. Do not change package manager or lockfile without agreement. Hosted CI is opt-in: manual dispatch or explicit release tags; a [CI] push-job condition is optional if skipped runs are acceptable."
+        },
+        {
+          "id": "react-4",
+          "title": "UI verification",
+          "priority": "Normal",
+          "why": "Design draft adds collision-safe contextual help and collection controls.",
+          "text": "Apply design.md as the primary UI authority. Verify keyboard/touch, viewport-edge overlays, filter/sort/reset, responsive layouts, empty/error states and shared view state in real browser flows where available."
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "file": "code-skill.md",
+      "title": "Code implementation",
+      "kind": "existing",
+      "related": [
+        "gap-implementation-skill.md",
+        "react-pnpm-skill.md",
+        "GAP-REPORT-SKILL.MD"
+      ],
+      "analysis": "Main Rule 7 currently forbids running server, tests, builds, migrations, seeders or checks unless asked. That conflicts with tested atomic gap work. Existing safeguard register should remain.",
+      "rejected": "Do not relax production/migration restrictions in the name of testing.",
+      "suggestions": [
+        {
+          "id": "code-1",
+          "title": "Resolve test-policy conflict",
+          "priority": "High",
+          "why": "The current blanket prohibition can leave changes unverified.",
+          "text": "Replace Main Rule 7's blanket prohibition with this higher-priority rule: run relevant safe, non-destructive local checks and isolated test servers by default when implementing changes, unless the user explicitly prohibits them. Obtain authorization for dependency installation where required, destructive tests, real-data migrations/seeders, production access, deployments and hosted CI. Record checks run and unavailable."
+        },
+        {
+          "id": "code-2",
+          "title": "Small verified changes",
+          "priority": "High",
+          "why": "Gap implementation already uses one-task verification.",
+          "text": "For each approved logical change, inspect relevant safeguards, implement the smallest coherent change, verify affected behavior, update docs/implementation.md only for durable rules or decisions, then commit only if authorized. Avoid unrelated refactors and preserve user changes."
+        },
+        {
+          "id": "code-3",
+          "title": "Active phase and boundaries",
+          "priority": "Normal",
+          "why": "Avoid treating a simulated frontend as full-stack security.",
+          "text": "Record whether implementation is frontend-only, existing-backend integration or approved backend work. Keep domain invariants and authorization boundaries explicit; avoid introducing real services in a deferred phase."
+        }
+      ]
+    },
+    {
+      "id": "backend-ui",
+      "file": "frontend-via-backend-skill.md",
+      "title": "Frontend via backend",
+      "kind": "existing",
+      "related": [
+        "react-pnpm-skill.md",
+        "new-project-scope-skill.md",
+        "skills-draft/design.md"
+      ],
+      "analysis": "Backend inspection, adapter architecture, missing APIs and tests are already covered. The no-backend section needs a clear phase decision.",
+      "rejected": "Do not duplicate the full React setup or invent network endpoints.",
+      "suggestions": [
+        {
+          "id": "backend-ui-1",
+          "title": "Select the appropriate phase",
+          "priority": "High",
+          "why": "This specialist should not override frontend-first default.",
+          "text": "Use this skill when an existing backend is the source of truth or real integration is approved. If no backend exists and the project is in frontend-only phase, route to React/local persistence and preserve proposed API contracts as planned, not implemented."
+        },
+        {
+          "id": "backend-ui-2",
+          "title": "Adapter parity",
+          "priority": "High",
+          "why": "Swapping storage must preserve behavior.",
+          "text": "Keep one typed async repository contract. Map response DTOs and errors explicitly, preserve pagination, filtering, permissions and workflow transitions, and run identical contract/workflow tests against local and real adapters where feasible. Do not silently fall back to mocks after real API failure."
+        },
+        {
+          "id": "backend-ui-3",
+          "title": "UI authority",
+          "priority": "Normal",
+          "why": "Design conventions are shared across projects.",
+          "text": "Follow design.md for component, accessibility, overlay and collection controls; use existing application patterns rather than introducing a separate style system."
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "file": "design.md",
+      "title": "Design system",
+      "kind": "existing",
+      "related": [
+        "react-pnpm-skill.md",
+        "command-palette.md",
+        "frontend-via-backend-skill.md"
+      ],
+      "analysis": "The existing draft already adds portal/collision handling, filter/sort/reset, view modes and their checks. Preserve these; target remaining states and measurable behavior.",
+      "rejected": "Do not repeat the already applied tooltip/filter patch or impose a universal visual redesign.",
+      "suggestions": [
+        {
+          "id": "design-1",
+          "title": "Responsive data-heavy screens",
+          "priority": "Normal",
+          "why": "Existing responsive and table sections benefit from a concrete overflow rule.",
+          "text": "Keep primary actions and row identity accessible on narrow screens; choose horizontal table scroll, responsive columns or a card view based on actual data. Never crop menus, focus indicators or important values. Preserve filters and selection intentionally across layouts."
+        },
+        {
+          "id": "design-2",
+          "title": "Async actions and feedback",
+          "priority": "High",
+          "why": "Workflow approvals and destructive actions need consistent states.",
+          "text": "Prevent duplicate submissions while a mutation is pending, show per-action progress and actionable errors, preserve form values on failure, confirm irreversible actions, and reflect actual persisted outcomes rather than optimistic success when correctness matters."
+        },
+        {
+          "id": "design-3",
+          "title": "Permission and state checks",
+          "priority": "Normal",
+          "why": "Shared UI rules must work for all roles.",
+          "text": "Verify representative restricted and full-access roles, empty/loading/error/success states, keyboard focus restoration and long text at narrow and wide viewports; do not rely on color, hidden controls or a hover-only interaction for essential information."
+        }
+      ]
+    },
+    {
+      "id": "gap-report",
+      "file": "GAP-REPORT-SKILL.MD",
+      "title": "Gap report",
+      "kind": "existing",
+      "related": [
+        "new-project-scope-skill.md",
+        "react-pnpm-skill.md",
+        "skills-draft/design.md",
+        "gap-implementation-skill.md"
+      ],
+      "analysis": "Existing evidence, priority, task template and feature approval rules are robust. Audit scope needs active-phase clarity.",
+      "rejected": "Do not classify every postponed feature or backend as a defect.",
+      "suggestions": [
+        {
+          "id": "gap-report-1",
+          "title": "Audit the active phase",
+          "priority": "High",
+          "why": "Frontend-only projects intentionally defer a server.",
+          "text": "Record approved phase, storage, integrations and explicit exclusions in report baseline. Do not list intentionally deferred backend implementation as a defect; report local data integrity and simulated permission limitations separately."
+        },
+        {
+          "id": "gap-report-2",
+          "title": "Local persistence and shared UI checks",
+          "priority": "Normal",
+          "why": "Existing audit checklist can be more specific.",
+          "text": "Check schema version upgrades, transactions, duplicate IDs, reload persistence, quota/error recovery, safe reset, and design.md's overlay, collection controls, focus and responsive states when applicable. Include actual evidence and a reproduction."
+        },
+        {
+          "id": "gap-report-3",
+          "title": "CI and test evidence",
+          "priority": "High",
+          "why": "Audit and implementation must not trigger expensive CI by default.",
+          "text": "Use safe existing local checks; hosted CI only when requested or approved. List code-inspected, runtime-verified, unverified and blocked findings separately with exact test commands and results."
+        }
+      ]
+    },
+    {
+      "id": "gap-implementation",
+      "file": "gap-implementation-skill.md",
+      "title": "Gap implementation",
+      "kind": "existing",
+      "related": [
+        "GAP-REPORT-SKILL.MD",
+        "code-skill.md",
+        "react-pnpm-skill.md"
+      ],
+      "analysis": "One-task loop, dependency ordering, atomic commits and final regression already exist. Clarify CI and phase boundaries rather than rewriting.",
+      "rejected": "Do not introduce concurrent implementation or bypass feature approval.",
+      "suggestions": [
+        {
+          "id": "gap-implementation-1",
+          "title": "Opt-in CI",
+          "priority": "High",
+          "why": "Each atomic commit must not automatically start hosted CI.",
+          "text": "Prefer safe local checks. Do not add or trigger hosted CI by default; use manual dispatch or explicit release tags. If [CI] commit gating is chosen, explain that normal pushes may still create skipped runs. Run a final CI pass only if authorized."
+        },
+        {
+          "id": "gap-implementation-2",
+          "title": "Phase and migration guard",
+          "priority": "High",
+          "why": "Report scope can conflict with deferred backend work.",
+          "text": "Respect the approved phase and storage. Treat real API integration, schema migration affecting existing data, or new services as separate decisions. Use compatible migrations, backups or safe synthetic fixtures and verify persistence/rollback where applicable."
+        },
+        {
+          "id": "gap-implementation-3",
+          "title": "Verification handoff",
+          "priority": "Normal",
+          "why": "Existing final regression can link back to acceptance IDs.",
+          "text": "For each task record actual commands/results, acceptance IDs, affected roles and persisted workflow outcome; distinguish locally verified, CI-verified and blocked items. Keep report and commit evidence synchronized."
+        }
+      ]
+    },
+    {
+      "id": "scenario",
+      "file": "demo-scenarios-docs.md",
+      "title": "Demo scenarios documentation",
+      "kind": "existing",
+      "related": [
+        "workflow-demos-skill.md",
+        "workflow-app-Screenshot-skill.md",
+        "react-pnpm-skill.md"
+      ],
+      "analysis": "Already has general-purpose scenarios, API/local-operation distinction, branches and progressive disclosure. Add cross-artifact identity and state provenance; no need to duplicate existing sections.",
+      "rejected": "Do not add another mandatory HTML framework or duplicate existing local-operation rules.",
+      "suggestions": [
+        {
+          "id": "scenario-1",
+          "title": "Shared scenario identifiers",
+          "priority": "Normal",
+          "why": "Playback and screenshots should reuse the same workflow identity.",
+          "text": "Assign stable scenario and phase IDs and reuse them in demo playback, capture matrix and user guides. Link cross-role transitions and alternate paths using those IDs; preserve IDs when updating."
+        },
+        {
+          "id": "scenario-2",
+          "title": "Phase and data provenance",
+          "priority": "High",
+          "why": "Local operations and future contracts must not be confused.",
+          "text": "Label each scenario's execution mode (local persistent, mock, real backend, planned) and distinguish actual repository/IndexedDB operations, actual network calls and planned API contracts. Include synthetic demo fixtures and a reset scope when needed; do not label simulated permission checks as server authorization."
+        },
+        {
+          "id": "scenario-3",
+          "title": "Compact documentation parity",
+          "priority": "Normal",
+          "why": "Complex scenarios can become hard to scan.",
+          "text": "Keep the Markdown canonical. Default to compact phase summaries and accessible expandable technical details in HTML; verify keyboard/touch, deep links, print expansion and all branch links. Split by module only when navigation or size warrants it."
+        }
+      ]
+    },
+    {
+      "id": "demos",
+      "file": "workflow-demos-skill.md",
+      "title": "Workflow playback",
+      "kind": "existing",
+      "related": [
+        "demo-scenarios-docs.md",
+        "react-pnpm-skill.md",
+        "skills-draft/design.md"
+      ],
+      "analysis": "Playback controls, role switching, sandbox isolation and meaningful assertions already exist. Clarify IndexedDB isolation and opt-in CI.",
+      "rejected": "Do not add a fake success state or separate demo-only product features.",
+      "suggestions": [
+        {
+          "id": "demos-1",
+          "title": "Local demo namespace",
+          "priority": "High",
+          "why": "Real UI playback must not touch normal local records.",
+          "text": "For local-first apps use a separate demo database/namespace or isolated repository instance. Seed deterministic synthetic records, reset only that namespace, guard against duplicate runners and verify normal database contents remain unchanged after completion, stop and replay."
+        },
+        {
+          "id": "demos-2",
+          "title": "Scenario identity and handoff",
+          "priority": "Normal",
+          "why": "Docs and demo playback should not drift.",
+          "text": "Reuse stable scenario IDs and expected persisted outcomes from demo-scenarios-docs when available. Mark unsupported branches and role changes explicitly; keep the combined demo ordered by dependencies."
+        },
+        {
+          "id": "demos-3",
+          "title": "Hosted testing policy",
+          "priority": "High",
+          "why": "The existing CI fallback must be opt-in.",
+          "text": "Use local browser checks when available. Hosted CI or remote test services require explicit authorization; if unavailable, record unverified behavior and provide reproducible commands rather than implying success."
+        }
+      ]
+    },
+    {
+      "id": "screens",
+      "file": "workflow-app-Screenshot-skill.md",
+      "title": "App screenshot walkthrough",
+      "kind": "existing",
+      "related": [
+        "demo-scenarios-docs.md",
+        "workflow-demos-skill.md",
+        "skills-draft/design.md"
+      ],
+      "analysis": "Existing real screenshot matrix, source and PPTX verification are strong. Align capture identity and privacy.",
+      "rejected": "Do not manufacture screenshots or make every button a separate slide.",
+      "suggestions": [
+        {
+          "id": "screens-1",
+          "title": "Shared capture matrix",
+          "priority": "Normal",
+          "why": "Screenshots need consistent links to demo steps.",
+          "text": "Map capture IDs to scenario IDs, roles, states and branch/revision when a scenario guide exists. Group complex workflows into phases and capture only distinct meaningful states; document omissions."
+        },
+        {
+          "id": "screens-2",
+          "title": "Privacy and mode labels",
+          "priority": "High",
+          "why": "Client materials can expose real data or misrepresent the environment.",
+          "text": "Capture with synthetic accounts and fixtures; redact sensitive values and verify the final exported deck. Label local demo, mock or live backend accurately and never present a planned or simulated screen as a verified live feature."
+        },
+        {
+          "id": "screens-3",
+          "title": "Verification and controlled CI",
+          "priority": "Normal",
+          "why": "Captures and presentation must be reproducible.",
+          "text": "Verify screenshots at actual viewports, open the rendered HTML and PPTX, check clipping/legibility and capture matrix coverage; use hosted CI only if approved."
+        }
+      ]
+    },
+    {
+      "id": "firebase",
+      "file": "firebase-skill.md",
+      "title": "Firebase",
+      "kind": "existing",
+      "related": [
+        "react-pnpm-skill.md",
+        "new-project-scope-skill.md",
+        "code-skill.md"
+      ],
+      "analysis": "Current workflow directly deploys Firestore rules and indexes after edits; emulator support exists. Explicit approval and target separation are needed.",
+      "rejected": "Do not force Firebase into all frontend-first projects.",
+      "suggestions": [
+        {
+          "id": "firebase-1",
+          "title": "Explicit service exception",
+          "priority": "High",
+          "why": "Firebase is not an automatic Phase 1 dependency.",
+          "text": "Use Firebase only for an existing project or explicitly approved service integration. Confirm project ID and environment; use emulators or a dedicated staging project by default."
+        },
+        {
+          "id": "firebase-2",
+          "title": "Rules deployment gate",
+          "priority": "High",
+          "why": "Rule changes can affect real users immediately.",
+          "text": "Override automatic deployment instructions: test allow/deny cases in emulator, including cross-tenant and unauthorized reads/writes; deploy rules/indexes to production only after explicit approval of the exact target and change. Never expose service-account secrets."
+        },
+        {
+          "id": "firebase-3",
+          "title": "Safe probes and cleanup",
+          "priority": "Normal",
+          "why": "Temporary tests can leave real records behind.",
+          "text": "Use isolated synthetic test IDs and least-privilege accounts, record created documents and remove only those fixtures. Do not probe or mutate production without authorization."
+        }
+      ]
+    },
+    {
+      "id": "netlify",
+      "file": "netlify-skill.md",
+      "title": "Netlify",
+      "kind": "existing",
+      "related": [
+        "react-pnpm-skill.md",
+        "project-release-management (proposed)",
+        "github-ci-setup (proposed)"
+      ],
+      "analysis": "File repeats two versions of the same CLI workflow and directs --prod by default.",
+      "rejected": "Do not introduce auto-deploy or remove SPA deep-link requirements.",
+      "suggestions": [
+        {
+          "id": "netlify-1",
+          "title": "Preview-first workflow",
+          "priority": "High",
+          "why": "Existing commands can deploy live without a separate gate.",
+          "text": "Build and verify locally, then deploy a preview when approved. Production deploy requires explicit approval of site, environment and version. Do not enable repository auto-deploy by default."
+        },
+        {
+          "id": "netlify-2",
+          "title": "Consolidate duplicate instructions",
+          "priority": "Normal",
+          "why": "Repeated sections create ambiguous source of truth.",
+          "text": "During final consolidation merge duplicate CLI workflows into one; retain telemetry options where supported, masked environment handling, SPA redirects, rebuild after environment changes, and deep-link verification."
+        },
+        {
+          "id": "netlify-3",
+          "title": "Release evidence",
+          "priority": "Normal",
+          "why": "A URL is not proof of a healthy deploy.",
+          "text": "Record deployed commit/build, preview or production target, smoke test, rollback path and any manual steps. Never print environment values or access tokens."
+        }
+      ]
+    },
+    {
+      "id": "cms",
+      "file": "cms-skill.md",
+      "title": "CMS",
+      "kind": "existing",
+      "related": [
+        "react-pnpm-skill.md",
+        "code-skill.md",
+        "skills-draft/design.md"
+      ],
+      "analysis": "Draft/publish, versions, soft delete, preview, validation and permissions already exist. Local versus shared publishing and transactional integrity need clarity.",
+      "rejected": "Do not implement enterprise multi-tenant CMS features unless required.",
+      "suggestions": [
+        {
+          "id": "cms-1",
+          "title": "Storage and publish mode",
+          "priority": "High",
+          "why": "Local storage cannot publish to other users.",
+          "text": "Use an async storage adapter. For frontend-only demos label publish as local to that browser; shared public publication requires an approved backend/service and server-side authorization."
+        },
+        {
+          "id": "cms-2",
+          "title": "Atomic publish and version history",
+          "priority": "High",
+          "why": "Content and history must not diverge.",
+          "text": "Publish selected content and its immutable version/audit record atomically where supported; validate references, handle concurrent edit conflicts, invalidate relevant cache and preserve the prior published version on failure."
+        },
+        {
+          "id": "cms-3",
+          "title": "Preview isolation",
+          "priority": "Normal",
+          "why": "Draft previews must not leak into public content.",
+          "text": "Render drafts only in authorized preview context; ensure public consumers resolve published content or safe fallback, and test restore/soft-delete behavior with representative roles."
+        }
+      ]
+    },
+    {
+      "id": "palette",
+      "file": "command-palette.md",
+      "title": "Command palette",
+      "kind": "existing",
+      "related": [
+        "skills-draft/design.md",
+        "react-pnpm-skill.md",
+        "code-skill.md"
+      ],
+      "analysis": "Current file is a specific AppShell, school-domain routes and cmdk implementation example. Generalization is the key change.",
+      "rejected": "Do not copy school entities, Zustand or cmdk dependency into every app.",
+      "suggestions": [
+        {
+          "id": "palette-1",
+          "title": "Generalize project-specific paths",
+          "priority": "High",
+          "why": "Existing examples are not universal requirements.",
+          "text": "Treat AppShell/store/nav paths, school roles and command IDs as examples. Inspect the actual routing, state, permissions and component conventions; reuse installed palette primitives where practical."
+        },
+        {
+          "id": "palette-2",
+          "title": "Accessible keyboard and permissions",
+          "priority": "High",
+          "why": "Search can leak restricted entity names and routes.",
+          "text": "Support Ctrl/Cmd+K, Escape, arrow keys, focus trap/restoration and touch entry. Use the same permission source as navigation and backend entity search, including direct URL authorization. Never show restricted records in suggestions."
+        },
+        {
+          "id": "palette-3",
+          "title": "Bounded entity search",
+          "priority": "Normal",
+          "why": "Search should not fetch all data on startup.",
+          "text": "Fetch permitted entities only when open and relevant, debounce remote searches, cancel stale responses, cap results, show loading/empty/error states and avoid duplicate queries. Use IndexedDB indexes in local mode when appropriate."
+        }
+      ]
+    },
+    {
+      "id": "bot",
+      "file": "bot-page-content.md",
+      "title": "Page-agent integration",
+      "kind": "existing",
+      "related": [
+        "code-skill.md",
+        "skills-draft/design.md",
+        "react-pnpm-skill.md"
+      ],
+      "analysis": "Version-pinned CDN and evaluation endpoint are explicit. External transfer and credential handling need stronger safeguards.",
+      "rejected": "Do not treat vendor API, terms, or exact pinned version as evergreen facts.",
+      "suggestions": [
+        {
+          "id": "bot-1",
+          "title": "External data approval",
+          "priority": "High",
+          "why": "Page-agent may send page content to an external model.",
+          "text": "Before integration, verify current official documentation, terms and package version. Obtain approval for external model/service use and define which page content and user data may leave the app; never expose confidential records or secrets to an evaluation endpoint."
+        },
+        {
+          "id": "bot-2",
+          "title": "Safe credentials and lifecycle",
+          "priority": "High",
+          "why": "Browser keys and uncontrolled automation are risky.",
+          "text": "Do not embed private model keys in browser code. Use approved scoped proxy/credentials where needed; require clear start/stop, dispose on unmount, and restrict sensitive actions to explicit user approval. Validate CSP and graceful failure."
+        },
+        {
+          "id": "bot-3",
+          "title": "Keep optional",
+          "priority": "Normal",
+          "why": "This is a specialist integration, not a default UI component.",
+          "text": "Use only when explicitly requested; preserve existing launcher behavior when compatible and test language, accessibility and external service failure."
+        }
+      ]
+    },
+    {
+      "id": "lifecycle",
+      "file": "proposed/project-lifecycle-manager.md",
+      "title": "Project lifecycle manager",
+      "kind": "proposed",
+      "related": [
+        "new-project-scope-skill.md",
+        "react-pnpm-skill.md",
+        "gap-implementation-skill.md"
+      ],
+      "analysis": "Route lifecycle work rather than duplicate implementation instructions.",
+      "rejected": "Avoid duplicating related skills; keep this specialist optional unless its scope is approved.",
+      "suggestions": [
+        {
+          "id": "lifecycle-1",
+          "title": "Phase register",
+          "priority": "High",
+          "why": "A shared record avoids conflicting assumptions.",
+          "text": "Maintain one concise project status/decision register with active phase, scope, requirements, exclusions, approvals, version and next gate. Reuse existing repository documents rather than duplicating them."
+        },
+        {
+          "id": "lifecycle-2",
+          "title": "Skill routing and approvals",
+          "priority": "High",
+          "why": "Scope, implementation and release have distinct permissions.",
+          "text": "Select only relevant skills for the current task. Default new web projects to frontend-first local persistence; real backend, production deployment and hosted CI require an explicit approved gate."
+        },
+        {
+          "id": "lifecycle-3",
+          "title": "Handoff evidence",
+          "priority": "Normal",
+          "why": "Subsequent agents need reproducible context.",
+          "text": "Record repository/branch, acceptance IDs, verified commands, blockers and next steps. Do not restart completed work without evidence."
+        }
+      ]
+    },
+    {
+      "id": "indexeddb",
+      "file": "proposed/indexeddb-data-layer.md",
+      "title": "IndexedDB data layer",
+      "kind": "proposed",
+      "related": [
+        "react-pnpm-skill.md",
+        "code-skill.md",
+        "workflow-demos-skill.md"
+      ],
+      "analysis": "Persistence deserves a specialist instead of bloating React setup.",
+      "rejected": "Avoid duplicating related skills; keep this specialist optional unless its scope is approved.",
+      "suggestions": [
+        {
+          "id": "indexeddb-1",
+          "title": "Repository contract and schema",
+          "priority": "High",
+          "why": "A future API adapter needs stable boundaries.",
+          "text": "Define typed async repositories, stable IDs, indexes, versioned migrations and atomic writes across related records. Use Dexie only if appropriate; do not hardwire UI to a storage library."
+        },
+        {
+          "id": "indexeddb-2",
+          "title": "Isolation and recovery",
+          "priority": "High",
+          "why": "Local data must survive refresh and safe reset.",
+          "text": "Use deterministic synthetic seeds and scoped demo namespaces; handle quota, upgrade failures, export/import validation and recovery. Never clear unrelated databases or claim local data is secure authorization."
+        },
+        {
+          "id": "indexeddb-3",
+          "title": "Contract tests",
+          "priority": "High",
+          "why": "Persistence bugs often appear after reload.",
+          "text": "Test fresh install, upgrade, reload, concurrent tabs, transaction rollback, duplicate prevention, filtering and backup/restore with isolated fixtures."
+        }
+      ]
+    },
+    {
+      "id": "ci",
+      "file": "proposed/github-ci-setup.md",
+      "title": "GitHub CI setup",
+      "kind": "proposed",
+      "related": [
+        "react-pnpm-skill.md",
+        "gap-implementation-skill.md",
+        "netlify-skill.md"
+      ],
+      "analysis": "A dedicated trigger policy prevents expensive per-commit runs.",
+      "rejected": "Avoid duplicating related skills; keep this specialist optional unless its scope is approved.",
+      "suggestions": [
+        {
+          "id": "ci-1",
+          "title": "Opt-in triggers",
+          "priority": "High",
+          "why": "Normal commits must not launch CI by default.",
+          "text": "Default to workflow_dispatch and explicit approved release tags. If user chooses [CI] commit marker gating, use a job condition and explain skipped workflow runs; do not claim it prevents run creation. Do not add unconditional push or PR triggers."
+        },
+        {
+          "id": "ci-2",
+          "title": "Reproducible checks",
+          "priority": "High",
+          "why": "CI should mirror actual project commands.",
+          "text": "Use pinned supported toolchain, lockfile install, least permissions, bounded caching, concurrency and timeouts; separate lint/typecheck/test/build artifacts. Do not store secrets in logs."
+        },
+        {
+          "id": "ci-3",
+          "title": "Branch protection and release",
+          "priority": "Normal",
+          "why": "Required checks can conflict with opt-in triggers.",
+          "text": "Check required status rules and coordinate manual checks before merging. No auto deployment unless specifically approved. Record workflow files, trigger behavior and actual run evidence."
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "file": "proposed/project-release-management.md",
+      "title": "Project release management",
+      "kind": "proposed",
+      "related": [
+        "react-pnpm-skill.md",
+        "gap-implementation-skill.md",
+        "netlify-skill.md"
+      ],
+      "analysis": "Package verified releases without coupling deployment.",
+      "rejected": "Avoid duplicating related skills; keep this specialist optional unless its scope is approved.",
+      "suggestions": [
+        {
+          "id": "release-1",
+          "title": "Release checklist",
+          "priority": "High",
+          "why": "Release must identify exactly what was tested.",
+          "text": "Confirm version, branch and commit; verify changes, tests and release notes; identify limitations and rollback. Create tag/release only as authorized."
+        },
+        {
+          "id": "release-2",
+          "title": "Clean deliverable",
+          "priority": "High",
+          "why": "Archives should be reproducible and safe.",
+          "text": "Exclude node_modules, secrets, local caches and irrelevant build artifacts; include lockfile, setup instructions, environment examples and manifest. Verify archive contents and installation/build when possible."
+        },
+        {
+          "id": "release-3",
+          "title": "Deployment separation",
+          "priority": "Normal",
+          "why": "Publishing a release is not deploying it.",
+          "text": "Do not deploy or enable auto deployment unless approved. Record artifact checksums and actual URLs/status when available."
+        }
+      ]
+    },
+    {
+      "id": "proposal-docx",
+      "file": "proposed/project-proposal-docx.md",
+      "title": "Project proposal DOCX",
+      "kind": "proposed",
+      "related": [
+        "new-project-scope-skill.md",
+        "demo-scenarios-docs.md"
+      ],
+      "analysis": "Client proposal from confirmed scope, not generic sales copy.",
+      "rejected": "Avoid duplicating related skills; keep this specialist optional unless its scope is approved.",
+      "suggestions": [
+        {
+          "id": "proposal-docx-1",
+          "title": "Template and scope",
+          "priority": "High",
+          "why": "Government and business formats may differ.",
+          "text": "Use the provided template and terminology; present objectives, modules, workflows, deliverables, exclusions, responsibilities and acceptance criteria. For government documents keep clean section headings without decorative lines."
+        },
+        {
+          "id": "proposal-docx-2",
+          "title": "Commercial accuracy",
+          "priority": "High",
+          "why": "Unknown figures cannot be invented.",
+          "text": "Leave costs, taxes, dates and signatures blank or clearly marked when not supplied. Separate assumptions from confirmed commitments."
+        },
+        {
+          "id": "proposal-docx-3",
+          "title": "Review and verification",
+          "priority": "Normal",
+          "why": "A DOCX must render well.",
+          "text": "Check pagination, table fit, headings, typography, page numbering and editable content; review against the approved scope and deliver the final document."
+        }
+      ]
+    },
+    {
+      "id": "proposal-pptx",
+      "file": "proposed/project-proposal-pptx.md",
+      "title": "Project proposal PPTX",
+      "kind": "proposed",
+      "related": [
+        "new-project-scope-skill.md",
+        "workflow-app-Screenshot-skill.md",
+        "project-proposal-docx (proposed)"
+      ],
+      "analysis": "Proposal slides need a different purpose from actual app walkthroughs.",
+      "rejected": "Avoid duplicating related skills; keep this specialist optional unless its scope is approved.",
+      "suggestions": [
+        {
+          "id": "proposal-pptx-1",
+          "title": "Narrative",
+          "priority": "High",
+          "why": "Decision-makers need a clear proposal.",
+          "text": "Use a concise problem, objectives, scope, module/workflow, deliverable, timeline and decision structure. Reuse approved proposal facts and avoid unsupported claims."
+        },
+        {
+          "id": "proposal-pptx-2",
+          "title": "Visual truth",
+          "priority": "High",
+          "why": "Mockups can be mistaken for implementation.",
+          "text": "Label proposed diagrams/mockups and real screenshots distinctly; use readable visuals and preserve provided brand/template. Do not invent prices or schedules."
+        },
+        {
+          "id": "proposal-pptx-3",
+          "title": "Deck verification",
+          "priority": "Normal",
+          "why": "Presentation should be readable in a meeting.",
+          "text": "Render every slide; check clipping, contrast, legibility and consistency. Provide editable PPTX and identify unresolved decisions."
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "file": "proposed/app-test-verification.md",
+      "title": "App test verification",
+      "kind": "proposed",
+      "related": [
+        "GAP-REPORT-SKILL.MD",
+        "gap-implementation-skill.md",
+        "demo-scenarios-docs.md"
+      ],
+      "analysis": "An executable verification specialist complements gap reports.",
+      "rejected": "Avoid duplicating related skills; keep this specialist optional unless its scope is approved.",
+      "suggestions": [
+        {
+          "id": "test-1",
+          "title": "Risk and acceptance matrix",
+          "priority": "High",
+          "why": "Coverage should reflect workflows, not only line counts.",
+          "text": "Map requirement/scenario IDs to roles, normal/negative paths, transitions, permissions and persistence. Prioritize data loss, authorization and core business workflow risks."
+        },
+        {
+          "id": "test-2",
+          "title": "Actual test execution",
+          "priority": "High",
+          "why": "Written tests are not proof they passed.",
+          "text": "Use isolated fixtures for unit, integration, contract and browser tests as appropriate. Verify UI outcomes and persisted state; distinguish passed, failed, skipped and unavailable with exact commands and evidence."
+        },
+        {
+          "id": "test-3",
+          "title": "Safe regression and CI",
+          "priority": "Normal",
+          "why": "Testing must not alter production or run hosted CI unasked.",
+          "text": "Run safe local checks by default; hosted CI only if approved. Never use real data or destructive production tests; record blockers and repro steps."
+        }
+      ]
+    },
+    {
+      "id": "guide",
+      "file": "proposed/app-user-guide.md",
+      "title": "App user guide",
+      "kind": "proposed",
+      "related": [
+        "demo-scenarios-docs.md",
+        "workflow-demos-skill.md",
+        "workflow-app-Screenshot-skill.md"
+      ],
+      "analysis": "End-user guidance distinct from technical scenario/API docs.",
+      "rejected": "Avoid duplicating related skills; keep this specialist optional unless its scope is approved.",
+      "suggestions": [
+        {
+          "id": "guide-1",
+          "title": "Role-based plain language",
+          "priority": "High",
+          "why": "Users need tasks, not architecture.",
+          "text": "Organize by role and goal, prerequisites, click-by-click instructions, expected result and common mistakes. Reuse stable scenario IDs; explain complex workflows in short phases."
+        },
+        {
+          "id": "guide-2",
+          "title": "Single content source",
+          "priority": "Normal",
+          "why": "In-app guide, Markdown and DOCX should not drift.",
+          "text": "Maintain a canonical guide and derive requested formats; use real versioned screenshots and accessible help. Keep API internals in technical docs."
+        },
+        {
+          "id": "guide-3",
+          "title": "Verification and maintenance",
+          "priority": "High",
+          "why": "Outdated steps mislead users.",
+          "text": "Walk through actual screens/labels and role permissions, mark unverified steps, track revision and update affected guides when features change."
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "file": "proposed/backend-api-architecture.md",
+      "title": "Backend API architecture",
+      "kind": "proposed",
+      "related": [
+        "new-project-scope-skill.md",
+        "code-skill.md",
+        "frontend-via-backend-skill.md"
+      ],
+      "analysis": "Specialist for approved real backend phase.",
+      "rejected": "Avoid duplicating related skills; keep this specialist optional unless its scope is approved.",
+      "suggestions": [
+        {
+          "id": "api-1",
+          "title": "Phase and contracts",
+          "priority": "High",
+          "why": "Backend must follow confirmed workflows.",
+          "text": "Start only for an existing or approved backend. Map domain models, relations, endpoints/commands, validation, error formats, pagination and workflow states to acceptance IDs."
+        },
+        {
+          "id": "api-2",
+          "title": "Authorization and integrity",
+          "priority": "High",
+          "why": "UI permissions alone cannot protect data.",
+          "text": "Enforce server-side authorization, tenant isolation, atomic transitions, concurrency/idempotency where needed, audit and safe file handling. Document threat and data boundaries."
+        },
+        {
+          "id": "api-3",
+          "title": "Migration and tests",
+          "priority": "High",
+          "why": "Schema changes can destroy data.",
+          "text": "Plan versioned migrations, backups, rollback and contract/authorization tests in isolated environments. Separate design approval from production deployment."
+        }
+      ]
+    },
+    {
+      "id": "integration",
+      "file": "proposed/frontend-backend-integration.md",
+      "title": "Frontend/backend integration",
+      "kind": "proposed",
+      "related": [
+        "frontend-via-backend-skill.md",
+        "react-pnpm-skill.md",
+        "backend-api-architecture (proposed)"
+      ],
+      "analysis": "Focused on switching an already verified local frontend to a real backend.",
+      "rejected": "Avoid duplicating related skills; keep this specialist optional unless its scope is approved.",
+      "suggestions": [
+        {
+          "id": "integration-1",
+          "title": "Adapter migration",
+          "priority": "High",
+          "why": "UI should not be rewritten just to swap persistence.",
+          "text": "Inventory local repository contracts, map real DTOs and endpoints, preserve errors and workflow behavior; avoid silent mock fallback. Integrate in small verified groups."
+        },
+        {
+          "id": "integration-2",
+          "title": "Data and auth",
+          "priority": "High",
+          "why": "Migration and security require explicit decisions.",
+          "text": "Plan local data migration versus fresh start, conflict handling, session/auth refresh, server-side authorization and tenant filtering; use synthetic data until approved."
+        },
+        {
+          "id": "integration-3",
+          "title": "Parity verification",
+          "priority": "High",
+          "why": "Working UI must remain working after integration.",
+          "text": "Run contract and end-to-end tests for all core roles, status transitions, errors, pagination and reload; retain a controlled local demo mode only if requested."
+        }
+      ]
+    },
+    {
+      "id": "deployment",
+      "file": "proposed/app-deployment-setup.md",
+      "title": "App deployment setup",
+      "kind": "proposed",
+      "related": [
+        "netlify-skill.md",
+        "firebase-skill.md",
+        "project-release-management (proposed)"
+      ],
+      "analysis": "General hosting specialist beyond Netlify/Firebase.",
+      "rejected": "Avoid duplicating related skills; keep this specialist optional unless its scope is approved.",
+      "suggestions": [
+        {
+          "id": "deployment-1",
+          "title": "Environment plan",
+          "priority": "High",
+          "why": "Hosting choices depend on actual architecture.",
+          "text": "Confirm target, resources, networking, domain/TLS, environment variables, data persistence, backups and operational ownership. Use approved environment; do not expose secrets."
+        },
+        {
+          "id": "deployment-2",
+          "title": "Safe rollout",
+          "priority": "High",
+          "why": "Deployment can affect users and data.",
+          "text": "Verify build and staging, plan migrations and rollback, require explicit production approval, monitor health and smoke tests; do not enable automatic deploy by default."
+        },
+        {
+          "id": "deployment-3",
+          "title": "Operations handoff",
+          "priority": "Normal",
+          "why": "Recovery matters after installation.",
+          "text": "Document reproducible setup, backup/restore test, logs, health checks, update procedure and known limits."
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "file": "proposed/mobile-app-development.md",
+      "title": "Mobile app development",
+      "kind": "proposed",
+      "related": [
+        "react-pnpm-skill.md",
+        "new-project-scope-skill.md",
+        "frontend-via-backend-skill.md"
+      ],
+      "analysis": "Mobile specialist with Android-first and offline behavior.",
+      "rejected": "Avoid duplicating related skills; keep this specialist optional unless its scope is approved.",
+      "suggestions": [
+        {
+          "id": "mobile-1",
+          "title": "Platform and parity",
+          "priority": "High",
+          "why": "Mobile scope should not blindly copy desktop UI.",
+          "text": "Confirm Android/iOS priorities and existing web/backend contract. Use React Native when appropriate; adapt navigation, permissions, responsive native interactions and accessibility. Track parity and deliberate exclusions."
+        },
+        {
+          "id": "mobile-2",
+          "title": "Offline persistence",
+          "priority": "High",
+          "why": "Mobile offline state differs from browser IndexedDB.",
+          "text": "Use platform-appropriate persistent storage such as SQLite for domain data, secure credential storage, bounded cache and explicit sync/conflict behavior if needed. Test offline/reconnect and process restart."
+        },
+        {
+          "id": "mobile-3",
+          "title": "Build and delivery",
+          "priority": "Normal",
+          "why": "Cloud builds should not run each commit.",
+          "text": "Use approved cloud/local build path, opt-in CI, protected signing credentials, versioned artifacts and device smoke tests; distinguish tested Android from unverified iOS."
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "file": "proposed/domain-research.md",
+      "title": "Domain research (optional)",
+      "kind": "proposed",
+      "related": [
+        "new-project-scope-skill.md",
+        "project-proposal-docx (proposed)"
+      ],
+      "analysis": "Optional only when reliable domain or regulatory evidence is needed.",
+      "rejected": "Avoid duplicating related skills; keep this specialist optional unless its scope is approved.",
+      "suggestions": [
+        {
+          "id": "research-1",
+          "title": "Evidence and scope",
+          "priority": "High",
+          "why": "Domain assumptions can distort business rules.",
+          "text": "Define research questions and jurisdiction/date; prioritize primary authoritative sources, distinguish facts from interpretations and record evidence links and uncertainty."
+        },
+        {
+          "id": "research-2",
+          "title": "Requirements handoff",
+          "priority": "Normal",
+          "why": "Research does not authorize feature implementation.",
+          "text": "Translate findings into proposed requirements, decisions and exclusions for user review; avoid unsupported compliance claims."
+        }
+      ]
+    },
+    {
+      "id": "reconstruct",
+      "file": "proposed/feature-reconstruction.md",
+      "title": "Feature reconstruction (optional)",
+      "kind": "proposed",
+      "related": [
+        "code-skill.md",
+        "GAP-REPORT-SKILL.MD"
+      ],
+      "analysis": "Optional specialist for understanding and recreating existing behavior, not copying an entire repository.",
+      "rejected": "Avoid duplicating related skills; keep this specialist optional unless its scope is approved.",
+      "suggestions": [
+        {
+          "id": "reconstruct-1",
+          "title": "Trace behavior",
+          "priority": "High",
+          "why": "A reconstruction needs evidence, not guesses.",
+          "text": "Identify entry points, dependencies, UI, contracts, persistence and edge cases; produce a concise feature map and reproduction steps. Respect license and redact secrets."
+        },
+        {
+          "id": "reconstruct-2",
+          "title": "Minimal runnable reproduction",
+          "priority": "Normal",
+          "why": "Avoid pulling unrelated application code.",
+          "text": "Recreate only approved feature boundaries, use safe fixtures, document limitations and verify behavior against actual evidence."
+        }
+      ]
+    },
+    {
+      "id": "client-deck",
+      "file": "proposed/client-demo-pptx.md",
+      "title": "Client demo PPTX (optional)",
+      "kind": "proposed",
+      "related": [
+        "workflow-app-Screenshot-skill.md",
+        "demo-scenarios-docs.md"
+      ],
+      "analysis": "Only useful if a narrative presentation is needed beyond a screenshot walkthrough.",
+      "rejected": "Avoid duplicating related skills; keep this specialist optional unless its scope is approved.",
+      "suggestions": [
+        {
+          "id": "client-deck-1",
+          "title": "Client narrative",
+          "priority": "Normal",
+          "why": "Avoid duplicating the existing walkthrough.",
+          "text": "Use confirmed scenarios, role handoffs and actual outcomes; organize a short client-facing narrative and link technical details rather than duplicating every screen."
+        },
+        {
+          "id": "client-deck-2",
+          "title": "Verified visuals",
+          "priority": "High",
+          "why": "Do not confuse concepts with real features.",
+          "text": "Use real approved screenshots or explicitly labelled illustrative diagrams, synthetic data, and render/verify the final slides."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { compose, decisionFrom } from './review-engine.mjs';
+const encode=s=>Buffer.from(s,'utf8').toString('base64');
+const decode=s=>Buffer.from(s,'base64').toString('utf8');
+const row={suggestions:[{id:'a',title:'Alpha',text:'Rule A'},{id:'b',title:'Beta',text:'Rule B'}]};
+const base='---\nname: sample\n---\n\n# Original\nKeep this.\n';
+const input=(selected=[],notes={},custom='')=>({selected,notes,custom});
+test('preserves front matter and original body',()=>{const out=compose(base,1,row,input(['a'],{a:'Refine α'},'Custom'),encode);assert.ok(out.startsWith('---\nname: sample\n---\n'));assert.ok(out.endsWith('\n# Original\nKeep this.\n'));assert.ok(out.includes('Refine α'));assert.ok(out.includes('Custom'));assert.deepEqual(decisionFrom(out,1,decode),input(['a'],{a:'Refine α'},'Custom'));});
+test('repeat save replaces only that round',()=>{const first=compose(base,1,row,input(['a']),encode);const next=compose(first,1,row,input(['b']),encode);assert.equal((next.match(/v1:start/g)||[]).length,1);assert.ok(!next.includes('Rule A'));assert.ok(next.includes('Rule B'));});
+test('other round and markdown without front matter',()=>{const first=compose('# Body\n',1,row,input(['a']),encode);const second=compose(first,2,row,input(['b']),encode);assert.ok(second.includes('Rule A'));assert.ok(second.includes('Rule B'));assert.ok(second.endsWith('# Body\n'));assert.equal(decisionFrom(second,1,decode).selected[0],'a');});
+test('no accepted additions records review without instructions',()=>{const out=compose(base,1,row,input(),encode);assert.ok(!out.includes('Approved review additions'));assert.deepEqual(decisionFrom(out,1,decode),input());});
+test('reserved markers and malformed blocks rejected',()=>{assert.throws(()=>compose(base,1,row,input([],{},'<!-- skills-review:v1:end -->'),encode));assert.throws(()=>compose('<!-- skills-review:v1:start -->',1,row,input(),encode));assert.throws(()=>compose('---\nname: broken',1,row,input(),encode));});
