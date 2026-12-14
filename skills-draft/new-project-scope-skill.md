@@ -1,3 +1,20 @@
+<!-- skills-review:v1:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJzY29wZS0yIiwic2NvcGUtMyJdLCJub3RlcyI6eyJzY29wZS0yIjoiIiwic2NvcGUtMyI6IiJ9LCJjdXN0b20iOiIifQ== -->
+
+## Approved review additions (version 1)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Traceable acceptance criteria
+
+Assign stable requirement and acceptance IDs to confirmed features, role permissions and workflow transitions. Record exclusions, unresolved decisions and phase-specific acceptance criteria; link implementation tasks and tests to the IDs.
+
+### Proposal handoff
+
+Offer proposal DOCX/PPTX deliverables only when requested; reuse confirmed scope, clearly mark assumptions, leave unknown prices and dates blank, and distinguish mockups from implemented screenshots.
+
+<!-- skills-review:v1:end -->
+
 # New Project Scope Skill
 
 ## Skill Name

@@ -3,6 +3,28 @@ name: gap-report
 description: Audit an existing software project, discover verified gaps and essential missing features, and maintain prioritized, implementation-ready frontend and backend Markdown reports for small AI coding models. Use for local repositories and remote GitHub projects, including continuation of existing reports.
 ---
 
+<!-- skills-review:v1:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJnYXAtcmVwb3J0LTEiLCJnYXAtcmVwb3J0LTIiLCJnYXAtcmVwb3J0LTMiXSwibm90ZXMiOnsiZ2FwLXJlcG9ydC0xIjoiIiwiZ2FwLXJlcG9ydC0yIjoiIiwiZ2FwLXJlcG9ydC0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
+
+## Approved review additions (version 1)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Audit the active phase
+
+Record approved phase, storage, integrations and explicit exclusions in report baseline. Do not list intentionally deferred backend implementation as a defect; report local data integrity and simulated permission limitations separately.
+
+### Local persistence and shared UI checks
+
+Check schema version upgrades, transactions, duplicate IDs, reload persistence, quota/error recovery, safe reset, and design.md's overlay, collection controls, focus and responsive states when applicable. Include actual evidence and a reproduction.
+
+### CI and test evidence
+
+Use safe existing local checks; hosted CI only when requested or approved. List code-inspected, runtime-verified, unverified and blocked findings separately with exact test commands and results.
+
+<!-- skills-review:v1:end -->
+
+
 # Gap report skill
 
 ## 1. Purpose

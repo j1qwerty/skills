@@ -1,3 +1,24 @@
+<!-- skills-review:v1:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJjb2RlLTEiLCJjb2RlLTIiLCJjb2RlLTMiXSwibm90ZXMiOnsiY29kZS0xIjoiIiwiY29kZS0yIjoiIiwiY29kZS0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
+
+## Approved review additions (version 1)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Resolve test-policy conflict
+
+Replace Main Rule 7's blanket prohibition with this higher-priority rule: run relevant safe, non-destructive local checks and isolated test servers by default when implementing changes, unless the user explicitly prohibits them. Obtain authorization for dependency installation where required, destructive tests, real-data migrations/seeders, production access, deployments and hosted CI. Record checks run and unavailable.
+
+### Small verified changes
+
+For each approved logical change, inspect relevant safeguards, implement the smallest coherent change, verify affected behavior, update docs/implementation.md only for durable rules or decisions, then commit only if authorized. Avoid unrelated refactors and preserve user changes.
+
+### Active phase and boundaries
+
+Record whether implementation is frontend-only, existing-backend integration or approved backend work. Keep domain invariants and authorization boundaries explicit; avoid introducing real services in a deferred phase.
+
+<!-- skills-review:v1:end -->
+
 # Code Skill
 
 ## Purpose

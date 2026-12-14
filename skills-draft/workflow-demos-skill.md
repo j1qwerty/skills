@@ -3,6 +3,28 @@ name: workflow-demos
 description: Create or improve an application's in-app workflow guide and interactive automatic demonstrations using its real UI. Use when asked to add workflow walkthroughs, guided tours, automatic demos, product training, role-based demonstrations, or a play-all workflow experience. Confirm repository, branch, and local or remote execution before modifying the project. Include bottom-mounted playback controls, adjustable speed, safe demo data, and end-to-end verification.
 ---
 
+<!-- skills-review:v1:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJkZW1vcy0xIiwiZGVtb3MtMiIsImRlbW9zLTMiXSwibm90ZXMiOnsiZGVtb3MtMSI6IiIsImRlbW9zLTIiOiIiLCJkZW1vcy0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
+
+## Approved review additions (version 1)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Local demo namespace
+
+For local-first apps use a separate demo database/namespace or isolated repository instance. Seed deterministic synthetic records, reset only that namespace, guard against duplicate runners and verify normal database contents remain unchanged after completion, stop and replay.
+
+### Scenario identity and handoff
+
+Reuse stable scenario IDs and expected persisted outcomes from demo-scenarios-docs when available. Mark unsupported branches and role changes explicitly; keep the combined demo ordered by dependencies.
+
+### Hosted testing policy
+
+Use local browser checks when available. Hosted CI or remote test services require explicit authorization; if unavailable, record unverified behavior and provide reproducible commands rather than implying success.
+
+<!-- skills-review:v1:end -->
+
+
 # Workflow demos skill
 
 ## 1. Purpose

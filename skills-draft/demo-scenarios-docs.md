@@ -3,6 +3,28 @@ name: demo-scenarios-docs
 description: Create or update project-independent demonstration scenario documentation in Markdown and a readable offline HTML guide. Use for client demos, feature walkthroughs, role-based workflows, branching business processes, API mapping, and scenario coverage reviews of any application or software project.
 ---
 
+<!-- skills-review:v1:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJzY2VuYXJpby0xIiwic2NlbmFyaW8tMiIsInNjZW5hcmlvLTMiXSwibm90ZXMiOnsic2NlbmFyaW8tMSI6IiIsInNjZW5hcmlvLTIiOiIiLCJzY2VuYXJpby0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
+
+## Approved review additions (version 1)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Shared scenario identifiers
+
+Assign stable scenario and phase IDs and reuse them in demo playback, capture matrix and user guides. Link cross-role transitions and alternate paths using those IDs; preserve IDs when updating.
+
+### Phase and data provenance
+
+Label each scenario's execution mode (local persistent, mock, real backend, planned) and distinguish actual repository/IndexedDB operations, actual network calls and planned API contracts. Include synthetic demo fixtures and a reset scope when needed; do not label simulated permission checks as server authorization.
+
+### Compact documentation parity
+
+Keep the Markdown canonical. Default to compact phase summaries and accessible expandable technical details in HTML; verify keyboard/touch, deep links, print expansion and all branch links. Split by module only when navigation or size warrants it.
+
+<!-- skills-review:v1:end -->
+
+
 # Demo scenarios documentation
 
 ## 1. Purpose and scope

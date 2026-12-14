@@ -1,3 +1,24 @@
+<!-- skills-review:v1:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJkZXNpZ24tMSIsImRlc2lnbi0yIiwiZGVzaWduLTMiXSwibm90ZXMiOnsiZGVzaWduLTEiOiIiLCJkZXNpZ24tMiI6IiIsImRlc2lnbi0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
+
+## Approved review additions (version 1)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Responsive data-heavy screens
+
+Keep primary actions and row identity accessible on narrow screens; choose horizontal table scroll, responsive columns or a card view based on actual data. Never crop menus, focus indicators or important values. Preserve filters and selection intentionally across layouts.
+
+### Async actions and feedback
+
+Prevent duplicate submissions while a mutation is pending, show per-action progress and actionable errors, preserve form values on failure, confirm irreversible actions, and reflect actual persisted outcomes rather than optimistic success when correctness matters.
+
+### Permission and state checks
+
+Verify representative restricted and full-access roles, empty/loading/error/success states, keyboard focus restoration and long text at narrow and wide viewports; do not rely on color, hidden controls or a hover-only interaction for essential information.
+
+<!-- skills-review:v1:end -->
+
 # Design System
 
 Source of truth for shared React UI, UX, interaction, visual, responsive, accessibility, dashboard, and admin design patterns.

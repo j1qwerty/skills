@@ -1,3 +1,24 @@
+<!-- skills-review:v1:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJwYWxldHRlLTEiLCJwYWxldHRlLTIiLCJwYWxldHRlLTMiXSwibm90ZXMiOnsicGFsZXR0ZS0xIjoiIiwicGFsZXR0ZS0yIjoiIiwicGFsZXR0ZS0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
+
+## Approved review additions (version 1)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Generalize project-specific paths
+
+Treat AppShell/store/nav paths, school roles and command IDs as examples. Inspect the actual routing, state, permissions and component conventions; reuse installed palette primitives where practical.
+
+### Accessible keyboard and permissions
+
+Support Ctrl/Cmd+K, Escape, arrow keys, focus trap/restoration and touch entry. Use the same permission source as navigation and backend entity search, including direct URL authorization. Never show restricted records in suggestions.
+
+### Bounded entity search
+
+Fetch permitted entities only when open and relevant, debounce remote searches, cancel stale responses, cap results, show loading/empty/error states and avoid duplicate queries. Use IndexedDB indexes in local mode when appropriate.
+
+<!-- skills-review:v1:end -->
+
 # Command Palette / Global Search
 
 Global fuzzy search + navigation dialog. Built on `cmdk@^1.1.1` (`package.json`).

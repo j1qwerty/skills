@@ -1,3 +1,24 @@
+<!-- skills-review:v1:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJuZXRsaWZ5LTEiLCJuZXRsaWZ5LTIiLCJuZXRsaWZ5LTMiXSwibm90ZXMiOnsibmV0bGlmeS0xIjoiIiwibmV0bGlmeS0yIjoiIiwibmV0bGlmeS0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
+
+## Approved review additions (version 1)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Preview-first workflow
+
+Build and verify locally, then deploy a preview when approved. Production deploy requires explicit approval of site, environment and version. Do not enable repository auto-deploy by default.
+
+### Consolidate duplicate instructions
+
+During final consolidation merge duplicate CLI workflows into one; retain telemetry options where supported, masked environment handling, SPA redirects, rebuild after environment changes, and deep-link verification.
+
+### Release evidence
+
+Record deployed commit/build, preview or production target, smoke test, rollback path and any manual steps. Never print environment values or access tokens.
+
+<!-- skills-review:v1:end -->
+
 # Netlify skill
 
 CLI-first workflow for static-site deploys (Vite/React SPA).

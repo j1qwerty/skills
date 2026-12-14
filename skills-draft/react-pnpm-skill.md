@@ -1,3 +1,28 @@
+<!-- skills-review:v1:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJyZWFjdC0xIiwicmVhY3QtMiIsInJlYWN0LTMiLCJyZWFjdC00Il0sIm5vdGVzIjp7InJlYWN0LTEiOiIiLCJyZWFjdC0yIjoiIiwicmVhY3QtMyI6IiIsInJlYWN0LTQiOiIifSwiY3VzdG9tIjoiIn0= -->
+
+## Approved review additions (version 1)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Local-first data contracts
+
+Default to IndexedDB for persistent domain data, typed asynchronous repository interfaces and versioned schema migrations. Dexie is optional. Use atomic multi-record writes, deterministic synthetic seed/reset, quota and failure handling, and test reload persistence. Use localStorage for small preferences only unless the project explicitly specifies otherwise.
+
+### Phase-aware security
+
+In frontend-only mode model permissions, validation and workflow rules in the repository/service layer and UI; label these simulated. Do not store real confidential data or claim server-enforced access. Real authorization and tenant isolation are required when a backend is approved.
+
+### Delivery and checks
+
+Run relevant safe local lint, typecheck, tests and build before delivery; follow the agreed branch/PR/ZIP strategy. Do not change package manager or lockfile without agreement. Hosted CI is opt-in: manual dispatch or explicit release tags; a [CI] push-job condition is optional if skipped runs are acceptable.
+
+### UI verification
+
+Apply design.md as the primary UI authority. Verify keyboard/touch, viewport-edge overlays, filter/sort/reset, responsive layouts, empty/error states and shared view state in real browser flows where available.
+
+<!-- skills-review:v1:end -->
+
 # React + pnpm Skill
 
 ## ⚠️ IMPORTANT — Environment Detection (Read First)

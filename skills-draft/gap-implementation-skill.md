@@ -3,6 +3,28 @@ name: gap-implementation
 description: Execute approved software gap reports in dependency-aware priority order, one task at a time, with independent verification, atomic Git commits, continuous report updates, final regression testing, and an agreed pull request strategy. Use for local repositories or GitHub projects after a gap audit.
 ---
 
+<!-- skills-review:v1:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJnYXAtaW1wbGVtZW50YXRpb24tMSIsImdhcC1pbXBsZW1lbnRhdGlvbi0yIiwiZ2FwLWltcGxlbWVudGF0aW9uLTMiXSwibm90ZXMiOnsiZ2FwLWltcGxlbWVudGF0aW9uLTEiOiIiLCJnYXAtaW1wbGVtZW50YXRpb24tMiI6IiIsImdhcC1pbXBsZW1lbnRhdGlvbi0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
+
+## Approved review additions (version 1)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Opt-in CI
+
+Prefer safe local checks. Do not add or trigger hosted CI by default; use manual dispatch or explicit release tags. If [CI] commit gating is chosen, explain that normal pushes may still create skipped runs. Run a final CI pass only if authorized.
+
+### Phase and migration guard
+
+Respect the approved phase and storage. Treat real API integration, schema migration affecting existing data, or new services as separate decisions. Use compatible migrations, backups or safe synthetic fixtures and verify persistence/rollback where applicable.
+
+### Verification handoff
+
+For each task record actual commands/results, acceptance IDs, affected roles and persisted workflow outcome; distinguish locally verified, CI-verified and blocked items. Keep report and commit evidence synchronized.
+
+<!-- skills-review:v1:end -->
+
+
 # Gap implementation skill
 
 ## 1. Purpose and mandatory rules

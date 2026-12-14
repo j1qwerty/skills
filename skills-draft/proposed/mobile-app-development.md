@@ -3,6 +3,28 @@ name: mobile-app-development
 description: Mobile app development for approved project work.
 ---
 
+<!-- skills-review:v1:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJtb2JpbGUtMSIsIm1vYmlsZS0yIiwibW9iaWxlLTMiXSwibm90ZXMiOnsibW9iaWxlLTEiOiIiLCJtb2JpbGUtMiI6IiIsIm1vYmlsZS0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
+
+## Approved review additions (version 1)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Platform and parity
+
+Confirm Android/iOS priorities and existing web/backend contract. Use React Native when appropriate; adapt navigation, permissions, responsive native interactions and accessibility. Track parity and deliberate exclusions.
+
+### Offline persistence
+
+Use platform-appropriate persistent storage such as SQLite for domain data, secure credential storage, bounded cache and explicit sync/conflict behavior if needed. Test offline/reconnect and process restart.
+
+### Build and delivery
+
+Use approved cloud/local build path, opt-in CI, protected signing credentials, versioned artifacts and device smoke tests; distinguish tested Android from unverified iOS.
+
+<!-- skills-review:v1:end -->
+
+
 # Mobile app development
 
 ## Purpose

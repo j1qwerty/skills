@@ -1,3 +1,24 @@
+<!-- skills-review:v1:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJmaXJlYmFzZS0xIiwiZmlyZWJhc2UtMiIsImZpcmViYXNlLTMiXSwibm90ZXMiOnsiZmlyZWJhc2UtMSI6IiIsImZpcmViYXNlLTIiOiIiLCJmaXJlYmFzZS0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
+
+## Approved review additions (version 1)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Explicit service exception
+
+Use Firebase only for an existing project or explicitly approved service integration. Confirm project ID and environment; use emulators or a dedicated staging project by default.
+
+### Rules deployment gate
+
+Override automatic deployment instructions: test allow/deny cases in emulator, including cross-tenant and unauthorized reads/writes; deploy rules/indexes to production only after explicit approval of the exact target and change. Never expose service-account secrets.
+
+### Safe probes and cleanup
+
+Use isolated synthetic test IDs and least-privilege accounts, record created documents and remove only those fixtures. Do not probe or mutate production without authorization.
+
+<!-- skills-review:v1:end -->
+
 # Firebase Skill
 
 CLI-first workflow for Firebase projects using Firestore, Auth, and web apps.

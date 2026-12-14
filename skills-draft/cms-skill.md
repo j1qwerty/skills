@@ -1,3 +1,24 @@
+<!-- skills-review:v1:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJjbXMtMSIsImNtcy0yIiwiY21zLTMiXSwibm90ZXMiOnsiY21zLTEiOiIiLCJjbXMtMiI6IiIsImNtcy0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
+
+## Approved review additions (version 1)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Storage and publish mode
+
+Use an async storage adapter. For frontend-only demos label publish as local to that browser; shared public publication requires an approved backend/service and server-side authorization.
+
+### Atomic publish and version history
+
+Publish selected content and its immutable version/audit record atomically where supported; validate references, handle concurrent edit conflicts, invalidate relevant cache and preserve the prior published version on failure.
+
+### Preview isolation
+
+Render drafts only in authorized preview context; ensure public consumers resolve published content or safe fallback, and test restore/soft-delete behavior with representative roles.
+
+<!-- skills-review:v1:end -->
+
 ```md
 # CMS Skill
 

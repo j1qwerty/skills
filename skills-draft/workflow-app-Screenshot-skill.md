@@ -3,6 +3,28 @@ name: app-screens-walkthrough
 description: Explore an authorized web application from a local project, Git repository, or running URL; discover routes, workflows, tabs, dialogs, and role permissions; capture verified real screenshots; and create a widescreen PowerPoint app screens walkthrough with minimal Calibri headers, color-coded roles, and reusable HTML source. Use when asked for app screenshots, role-based screen documentation, a UI walkthrough deck, or updated screenshots of a specific app version. Do not use for generic presentations, mockups, or code implementation alone.
 ---
 
+<!-- skills-review:v1:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJzY3JlZW5zLTEiLCJzY3JlZW5zLTIiLCJzY3JlZW5zLTMiXSwibm90ZXMiOnsic2NyZWVucy0xIjoiIiwic2NyZWVucy0yIjoiIiwic2NyZWVucy0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
+
+## Approved review additions (version 1)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Shared capture matrix
+
+Map capture IDs to scenario IDs, roles, states and branch/revision when a scenario guide exists. Group complex workflows into phases and capture only distinct meaningful states; document omissions.
+
+### Privacy and mode labels
+
+Capture with synthetic accounts and fixtures; redact sensitive values and verify the final exported deck. Label local demo, mock or live backend accurately and never present a planned or simulated screen as a verified live feature.
+
+### Verification and controlled CI
+
+Verify screenshots at actual viewports, open the rendered HTML and PPTX, check clipping/legibility and capture matrix coverage; use hosted CI only if approved.
+
+<!-- skills-review:v1:end -->
+
+
 # App screens walkthrough
 
 ## 1. Objective and non-negotiable rules

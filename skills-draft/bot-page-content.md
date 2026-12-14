@@ -1,3 +1,24 @@
+<!-- skills-review:v1:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJib3QtMSIsImJvdC0yIiwiYm90LTMiXSwibm90ZXMiOnsiYm90LTEiOiIiLCJib3QtMiI6IiIsImJvdC0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
+
+## Approved review additions (version 1)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### External data approval
+
+Before integration, verify current official documentation, terms and package version. Obtain approval for external model/service use and define which page content and user data may leave the app; never expose confidential records or secrets to an evaluation endpoint.
+
+### Safe credentials and lifecycle
+
+Do not embed private model keys in browser code. Use approved scoped proxy/credentials where needed; require clear start/stop, dispose on unmount, and restrict sensitive actions to explicit user approval. Validate CSP and graceful failure.
+
+### Keep optional
+
+Use only when explicitly requested; preserve existing launcher behavior when compatible and test language, accessibility and external service failure.
+
+<!-- skills-review:v1:end -->
+
 # Page-agent bot skill (bot-page-content)
 
 Floating in-page AI assistant via Alibaba `page-agent`, with our own launcher UI.
