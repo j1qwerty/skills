@@ -3,6 +3,40 @@ name: project-init
 description: Initialize or normalize an approved software project with Git, GitHub CLI, branch conventions, local development commands, README, AGENTS.md and optional setup scripts.
 ---
 
+<!-- skills-review:v2:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJwcm9qZWN0LWluaXQtdjItMSIsInByb2plY3QtaW5pdC12Mi0yIiwicHJvamVjdC1pbml0LXYyLTMiLCJwcm9qZWN0LWluaXQtdjItNCIsInByb2plY3QtaW5pdC12Mi01IiwicHJvamVjdC1pbml0LXYyLTYiXSwibm90ZXMiOnsicHJvamVjdC1pbml0LXYyLTEiOiIiLCJwcm9qZWN0LWluaXQtdjItMiI6IiIsInByb2plY3QtaW5pdC12Mi0zIjoiIiwicHJvamVjdC1pbml0LXYyLTQiOiIiLCJwcm9qZWN0LWluaXQtdjItNSI6IiIsInByb2plY3QtaW5pdC12Mi02IjoiIn0sImN1c3RvbSI6IiJ9 -->
+
+## Approved review additions (version 2)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Git and GitHub CLI setup
+
+Inspect git --version, gh --version, gh auth status, git status and remotes where tools exist. Guide the user through installing Git/gh if missing, gh auth login or approved authentication, and remote configuration; never reveal tokens. For existing repositories preserve history, remotes and dirty changes; do not init or clone over work. For new repositories agree local/remote location and visibility before creation. Create or push only with authorization.
+
+### Branch plan and normal development
+
+Inspect existing default/working branches and current state. Agree a simple branch strategy appropriate to the project (default main/master and optional development/feature/release branches only as needed); retain existing branches. Record branch purpose, base, commit/push and PR conventions in README or AGENTS.md. Never force push, delete branches or overwrite dirty work without explicit approval.
+
+### pnpm and README commands
+
+For new JS/TS projects prefer pnpm; respect existing package manager and lockfile unless migration approved. Pin supported Node and pnpm versions (packageManager and engines or version file as appropriate), commit pnpm-lock.yaml, use frozen lockfile for reproducible installs where applicable. README must contain actual prerequisites, install, development, build, lint/typecheck/test, preview/start and relevant environment setup commands (e.g. pnpm install, pnpm dev, pnpm build only when actual scripts exist). Document fresh-clone steps and ports, env names and troubleshooting; no secret values.
+
+### AGENTS.md for ongoing project conventions
+
+Create or update a concise root AGENTS.md when authorized, preserving existing instructions and nested scope rules. Record actual stack, package manager, scripts, directory layout, branch/commit conventions, active phase, relevant design/code skill references, test policy, data safety and boundaries. Link README for detailed setup instead of duplicating it. User instructions and approved scope override defaults; do not put credentials or transient progress here.
+
+### Optional scripts and controlled delivery
+
+Add only useful project-specific setup/check/start or deployment scripts when requested or clearly needed. Prefer PowerShell for Windows and shell where appropriate; show progress, actionable errors and nonzero failure status. Deployment preflight and production rollout belong to app-deployment-setup. No hosted CI on every commit; if explicitly requested use manual dispatch or agreed tags, optional [CI] job gate with skipped-run caveat. Do not enable automatic production deployment.
+
+### Fresh clone verification
+
+Verify actual prerequisites, package scripts, README commands and AGENTS.md consistency; run safe local install/check/build/start where authorized and available. Confirm clean .gitignore, env example, no secrets/node_modules tracked, and branch status. Report what was tested, missing tools and manual steps; do not claim a project runs based only on file creation.
+
+<!-- skills-review:v2:end -->
+
+
 # Project initialization
 
 ## Purpose

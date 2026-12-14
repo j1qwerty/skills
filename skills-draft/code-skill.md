@@ -1,3 +1,20 @@
+<!-- skills-review:v2:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJjb2RlLXYyLTEiLCJjb2RlLXYyLTIiXSwibm90ZXMiOnsiY29kZS12Mi0xIjoiIiwiY29kZS12Mi0yIjoiIn0sImN1c3RvbSI6IiJ9 -->
+
+## Approved review additions (version 2)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Consolidate conflicting test rule
+
+At final consolidation replace Main Rule 7 itself with the accepted safe-local-check rule; remove the contradictory blanket prohibition instead of keeping two instructions. Distinguish read-only/non-destructive tests from migrations, seeders, installs, external services and production actions.
+
+### Read repository instructions first
+
+Before edits read applicable AGENTS.md files and README, identify available package scripts, branch and worktree state; preserve user changes. Use actual project commands rather than inventing a universal build/test command. Refer to app-test-verification for larger regression work.
+
+<!-- skills-review:v2:end -->
+
 <!-- skills-review:v1:start -->
 <!-- skills-review:state eyJzZWxlY3RlZCI6WyJjb2RlLTEiLCJjb2RlLTIiLCJjb2RlLTMiXSwibm90ZXMiOnsiY29kZS0xIjoiIiwiY29kZS0yIjoiIiwiY29kZS0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
 

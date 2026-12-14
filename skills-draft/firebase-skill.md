@@ -1,3 +1,20 @@
+<!-- skills-review:v2:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJmaXJlYmFzZS12Mi0xIiwiZmlyZWJhc2UtdjItMiJdLCJub3RlcyI6eyJmaXJlYmFzZS12Mi0xIjoiIiwiZmlyZWJhc2UtdjItMiI6IiJ9LCJjdXN0b20iOiIifQ== -->
+
+## Approved review additions (version 2)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Consolidate target-specific commands
+
+At final consolidation replace unconditional rules/index deploy steps with target checks, emulator or authorized staging verification and a separately approved production deployment command. Document project alias/ID, affected resources, denial tests and rollback/recovery; never log credentials.
+
+### Local setup documentation
+
+Record actual Firebase emulator/start scripts and required environment variable names in README or the existing environment guide. Use project-init for common pnpm/Git setup and app-deployment-setup for approved target preflight.
+
+<!-- skills-review:v2:end -->
+
 <!-- skills-review:v1:start -->
 <!-- skills-review:state eyJzZWxlY3RlZCI6WyJmaXJlYmFzZS0xIiwiZmlyZWJhc2UtMiIsImZpcmViYXNlLTMiXSwibm90ZXMiOnsiZmlyZWJhc2UtMSI6IiIsImZpcmViYXNlLTIiOiIiLCJmaXJlYmFzZS0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
 

@@ -1,3 +1,20 @@
+<!-- skills-review:v2:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJyZWFjdC12Mi0xIiwicmVhY3QtdjItMiJdLCJub3RlcyI6eyJyZWFjdC12Mi0xIjoiIiwicmVhY3QtdjItMiI6IiJ9LCJjdXN0b20iOiIifQ== -->
+
+## Approved review additions (version 2)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Project initialization handoff
+
+For an approved new React project, use project-init for Git/GitHub CLI, branch plan, package manager pinning, README and optional setup scripts. Keep React-specific architecture, IndexedDB repositories and UI implementation in this skill. Respect existing project's package manager if migration has not been approved.
+
+### Persistent workflow completion criteria
+
+Verify a representative create/edit/approval workflow through reload and a new browser session, schema upgrade with existing synthetic records, and an isolated reset. A browser-only data layer is device/profile-local unless an explicit sync/export mechanism exists; do not promise shared multi-user persistence.
+
+<!-- skills-review:v2:end -->
+
 <!-- skills-review:v1:start -->
 <!-- skills-review:state eyJzZWxlY3RlZCI6WyJyZWFjdC0xIiwicmVhY3QtMiIsInJlYWN0LTMiLCJyZWFjdC00Il0sIm5vdGVzIjp7InJlYWN0LTEiOiIiLCJyZWFjdC0yIjoiIiwicmVhY3QtMyI6IiIsInJlYWN0LTQiOiIifSwiY3VzdG9tIjoiIn0= -->
 

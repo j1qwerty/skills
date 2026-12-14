@@ -3,6 +3,20 @@ name: demo-scenarios-docs
 description: Create or update project-independent demonstration scenario documentation in Markdown and a readable offline HTML guide. Use for client demos, feature walkthroughs, role-based workflows, branching business processes, API mapping, and scenario coverage reviews of any application or software project.
 ---
 
+<!-- skills-review:v2:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJzY2VuYXJpby12Mi0xIl0sIm5vdGVzIjp7InNjZW5hcmlvLXYyLTEiOiIifSwiY3VzdG9tIjoiIn0= -->
+
+## Approved review additions (version 2)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Scenario reuse and readable output
+
+Publish a compact scenario index with IDs, roles, stages and links to detailed branches. Use it as the handoff to playback, screenshots, user guide and client demo deck; keep detailed API information in this canonical scenario document. For large HTML split by module with shared CSS/navigation and print-friendly expanded content.
+
+<!-- skills-review:v2:end -->
+
+
 <!-- skills-review:v1:start -->
 <!-- skills-review:state eyJzZWxlY3RlZCI6WyJzY2VuYXJpby0xIiwic2NlbmFyaW8tMiIsInNjZW5hcmlvLTMiXSwibm90ZXMiOnsic2NlbmFyaW8tMSI6IiIsInNjZW5hcmlvLTIiOiIiLCJzY2VuYXJpby0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
 

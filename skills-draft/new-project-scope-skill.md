@@ -1,3 +1,20 @@
+<!-- skills-review:v2:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJzY29wZS12Mi0xIiwic2NvcGUtdjItMiJdLCJub3RlcyI6eyJzY29wZS12Mi0xIjoiIiwic2NvcGUtdjItMiI6IiJ9LCJjdXN0b20iOiIifQ== -->
+
+## Approved review additions (version 2)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Requirement change traceability
+
+Keep requirement IDs stable across revisions. Mark superseded or removed requirements with a reason and link dependent scenarios/tests; avoid renumbering unrelated items. Capture approvals and unresolved decisions in the existing scope or decision register.
+
+### Separate planning from initialization
+
+When the user authorizes repository setup, hand the confirmed stack, phase, existing repository/branch, environment and acceptance constraints to project-init. Do not create branches, files or deployments merely because they were discussed in scope discovery.
+
+<!-- skills-review:v2:end -->
+
 <!-- skills-review:v1:start -->
 <!-- skills-review:state eyJzZWxlY3RlZCI6WyJzY29wZS0yIiwic2NvcGUtMyJdLCJub3RlcyI6eyJzY29wZS0yIjoiIiwic2NvcGUtMyI6IiJ9LCJjdXN0b20iOiIifQ== -->
 

@@ -3,6 +3,24 @@ name: app-screens-walkthrough
 description: Explore an authorized web application from a local project, Git repository, or running URL; discover routes, workflows, tabs, dialogs, and role permissions; capture verified real screenshots; and create a widescreen PowerPoint app screens walkthrough with minimal Calibri headers, color-coded roles, and reusable HTML source. Use when asked for app screenshots, role-based screen documentation, a UI walkthrough deck, or updated screenshots of a specific app version. Do not use for generic presentations, mockups, or code implementation alone.
 ---
 
+<!-- skills-review:v2:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJzY3JlZW5zLXYyLTEiLCJzY3JlZW5zLXYyLTIiXSwibm90ZXMiOnsic2NyZWVucy12Mi0xIjoiIiwic2NyZWVucy12Mi0yIjoiIn0sImN1c3RvbSI6IiJ9 -->
+
+## Approved review additions (version 2)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Reusable screenshot assets
+
+Store actual captures in an agreed project-relative output location with stable capture/scenario IDs, viewport, role, app revision and synthetic-data mode. Reuse appropriate captures for other approved documents; recapture only affected states after changes.
+
+### Scope of walkthrough versus client deck
+
+Keep the complete capture matrix in the walkthrough; when a short client presentation is requested, hand verified images and scenario links to client-demo-pptx. Preserve actual screenshots and clearly mark illustrative diagrams.
+
+<!-- skills-review:v2:end -->
+
+
 <!-- skills-review:v1:start -->
 <!-- skills-review:state eyJzZWxlY3RlZCI6WyJzY3JlZW5zLTEiLCJzY3JlZW5zLTIiLCJzY3JlZW5zLTMiXSwibm90ZXMiOnsic2NyZWVucy0xIjoiIiwic2NyZWVucy0yIjoiIiwic2NyZWVucy0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
 

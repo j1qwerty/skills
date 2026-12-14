@@ -3,6 +3,24 @@ name: app-user-guide
 description: App user guide for approved project work.
 ---
 
+<!-- skills-review:v2:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJndWlkZS12Mi0xIiwiZ3VpZGUtdjItMiJdLCJub3RlcyI6eyJndWlkZS12Mi0xIjoiIiwiZ3VpZGUtdjItMiI6IiJ9LCJjdXN0b20iOiIifQ== -->
+
+## Approved review additions (version 2)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Role-specific deliverables
+
+Inspect real screens and permissions; organize by role and task with login/setup, navigation, common workflows, expected status, exceptions and troubleshooting. Use concise steps and expandable or separate advanced help. Default to Markdown, optionally derive DOCX/HTML/in-app guide when requested.
+
+### Versioned screenshots and checks
+
+Reuse verified captures and scenario IDs from related docs, include current version and role, redact sensitive data, and walk through representative steps. Mark inaccessible/partial features rather than inventing instructions.
+
+<!-- skills-review:v2:end -->
+
+
 <!-- skills-review:v1:start -->
 <!-- skills-review:state eyJzZWxlY3RlZCI6WyJndWlkZS0xIiwiZ3VpZGUtMiIsImd1aWRlLTMiXSwibm90ZXMiOnsiZ3VpZGUtMSI6IiIsImd1aWRlLTIiOiIiLCJndWlkZS0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
 

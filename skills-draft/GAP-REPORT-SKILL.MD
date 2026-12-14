@@ -3,6 +3,24 @@ name: gap-report
 description: Audit an existing software project, discover verified gaps and essential missing features, and maintain prioritized, implementation-ready frontend and backend Markdown reports for small AI coding models. Use for local repositories and remote GitHub projects, including continuation of existing reports.
 ---
 
+<!-- skills-review:v2:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJnYXAtcmVwb3J0LXYyLTEiLCJnYXAtcmVwb3J0LXYyLTIiXSwibm90ZXMiOnsiZ2FwLXJlcG9ydC12Mi0xIjoiIiwiZ2FwLXJlcG9ydC12Mi0yIjoiIn0sImN1c3RvbSI6IiJ9 -->
+
+## Approved review additions (version 2)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Evidence handoff to verification
+
+For high-risk findings record role, prerequisites, reproduction, expected versus actual behavior, evidence location and proposed acceptance test IDs. Reuse app-test-verification when executable testing is authorized; otherwise explicitly mark static evidence and runtime verification pending.
+
+### Separate setup gaps from product gaps
+
+Classify missing README commands, inconsistent toolchain, branch/CI setup or deployment preflight as project setup/operations gaps; reference project-init or app-deployment-setup rather than adding unrelated app features.
+
+<!-- skills-review:v2:end -->
+
+
 <!-- skills-review:v1:start -->
 <!-- skills-review:state eyJzZWxlY3RlZCI6WyJnYXAtcmVwb3J0LTEiLCJnYXAtcmVwb3J0LTIiLCJnYXAtcmVwb3J0LTMiXSwibm90ZXMiOnsiZ2FwLXJlcG9ydC0xIjoiIiwiZ2FwLXJlcG9ydC0yIjoiIiwiZ2FwLXJlcG9ydC0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
 

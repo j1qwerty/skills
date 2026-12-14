@@ -3,6 +3,24 @@ name: workflow-demos
 description: Create or improve an application's in-app workflow guide and interactive automatic demonstrations using its real UI. Use when asked to add workflow walkthroughs, guided tours, automatic demos, product training, role-based demonstrations, or a play-all workflow experience. Confirm repository, branch, and local or remote execution before modifying the project. Include bottom-mounted playback controls, adjustable speed, safe demo data, and end-to-end verification.
 ---
 
+<!-- skills-review:v2:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJkZW1vcy12Mi0xIiwiZGVtb3MtdjItMiJdLCJub3RlcyI6eyJkZW1vcy12Mi0xIjoiIiwiZGVtb3MtdjItMiI6IiJ9LCJjdXN0b20iOiIifQ== -->
+
+## Approved review additions (version 2)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Demo reset and interruption contract
+
+Define what happens to a running async operation when paused/stopped. Cancel where safe or wait for the current operation to settle, prevent new steps, release listeners/timers, and reset only the demo namespace. Verify repeat playback and failure recovery without touching normal records.
+
+### One scenario inventory
+
+Use the canonical scenario IDs and documented role/branch prerequisites when available; record unsupported playback branches and link to the manual scenario instead of pretending automation covers them.
+
+<!-- skills-review:v2:end -->
+
+
 <!-- skills-review:v1:start -->
 <!-- skills-review:state eyJzZWxlY3RlZCI6WyJkZW1vcy0xIiwiZGVtb3MtMiIsImRlbW9zLTMiXSwibm90ZXMiOnsiZGVtb3MtMSI6IiIsImRlbW9zLTIiOiIiLCJkZW1vcy0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
 

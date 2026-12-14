@@ -1,3 +1,20 @@
+<!-- skills-review:v2:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJuZXRsaWZ5LXYyLTEiLCJuZXRsaWZ5LXYyLTIiXSwibm90ZXMiOnsibmV0bGlmeS12Mi0xIjoiIiwibmV0bGlmeS12Mi0yIjoiIn0sImN1c3RvbSI6IiJ9 -->
+
+## Approved review additions (version 2)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### One canonical deploy workflow
+
+At final consolidation merge the two existing Netlify workflows. Default to local build and approved preview, and show --prod only as an explicitly approved production step. Keep actual build/output settings, SPA fallback when applicable, environment rebuild and deep-link checks.
+
+### Deployment preflight handoff
+
+Use the deployment checklist for environment, target, build, health and rollback checks. Record actual Netlify commands and site configuration in the project README; avoid duplicating a general-purpose deploy script here.
+
+<!-- skills-review:v2:end -->
+
 <!-- skills-review:v1:start -->
 <!-- skills-review:state eyJzZWxlY3RlZCI6WyJuZXRsaWZ5LTEiLCJuZXRsaWZ5LTIiLCJuZXRsaWZ5LTMiXSwibm90ZXMiOnsibmV0bGlmeS0xIjoiIiwibmV0bGlmeS0yIjoiIiwibmV0bGlmeS0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
 

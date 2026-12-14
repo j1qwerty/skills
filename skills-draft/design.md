@@ -1,3 +1,20 @@
+<!-- skills-review:v2:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJkZXNpZ24tdjItMSIsImRlc2lnbi12Mi0yIl0sIm5vdGVzIjp7ImRlc2lnbi12Mi0xIjoiIiwiZGVzaWduLXYyLTIiOiIifSwiY3VzdG9tIjoiIn0= -->
+
+## Approved review additions (version 2)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Shared interaction primitives
+
+Reuse shared buttons, dialogs, popovers, progress/status indicators and accessible labels instead of per-feature variants. Prefer compact progressive disclosure for dense information; essential actions must work with keyboard and touch, not hover alone. Verify clipping and stacking in real scroll/modal contexts.
+
+### Avoid fake or disruptive feedback
+
+Keep demo playback controls visually distinct from normal app actions and avoid covering primary controls. Show actual outcome, errors and recovery actions; avoid toasts for every trivial click or moving layout during async updates.
+
+<!-- skills-review:v2:end -->
+
 <!-- skills-review:v1:start -->
 <!-- skills-review:state eyJzZWxlY3RlZCI6WyJkZXNpZ24tMSIsImRlc2lnbi0yIiwiZGVzaWduLTMiXSwibm90ZXMiOnsiZGVzaWduLTEiOiIiLCJkZXNpZ24tMiI6IiIsImRlc2lnbi0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
 

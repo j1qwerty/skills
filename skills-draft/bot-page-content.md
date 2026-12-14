@@ -1,3 +1,16 @@
+<!-- skills-review:v2:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJib3QtdjItMSJdLCJub3RlcyI6eyJib3QtdjItMSI6IiJ9LCJjdXN0b20iOiIifQ== -->
+
+## Approved review additions (version 2)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Verify vendor integration on use
+
+When the skill is invoked, verify current official package docs and actual installed version, then record the approved integration and data boundaries. Treat old version-specific launcher code as an example; provide a safe disabled/failure state if the service is unavailable.
+
+<!-- skills-review:v2:end -->
+
 <!-- skills-review:v1:start -->
 <!-- skills-review:state eyJzZWxlY3RlZCI6WyJib3QtMSIsImJvdC0yIiwiYm90LTMiXSwibm90ZXMiOnsiYm90LTEiOiIiLCJib3QtMiI6IiIsImJvdC0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
 

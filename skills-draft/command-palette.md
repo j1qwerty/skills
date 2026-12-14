@@ -1,3 +1,20 @@
+<!-- skills-review:v2:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJwYWxldHRlLXYyLTEiLCJwYWxldHRlLXYyLTIiXSwibm90ZXMiOnsicGFsZXR0ZS12Mi0xIjoiIiwicGFsZXR0ZS12Mi0yIjoiIn0sImN1c3RvbSI6IiJ9 -->
+
+## Approved review additions (version 2)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Consolidate example and reusable contract
+
+During final consolidation move original paths, commands and school entity examples into a clearly labeled example section. Define the reusable navigation/search contract first, including role-scoped entity results, keyboard/touch entry, focus restoration and bounded queries.
+
+### No duplicate search infrastructure
+
+Reuse existing route metadata, permission logic and search/cache adapter. Keep one query path and cancel stale work; no restricted entity metadata in UI results or client caches beyond authorized scope.
+
+<!-- skills-review:v2:end -->
+
 <!-- skills-review:v1:start -->
 <!-- skills-review:state eyJzZWxlY3RlZCI6WyJwYWxldHRlLTEiLCJwYWxldHRlLTIiLCJwYWxldHRlLTMiXSwibm90ZXMiOnsicGFsZXR0ZS0xIjoiIiwicGFsZXR0ZS0yIjoiIiwicGFsZXR0ZS0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
 

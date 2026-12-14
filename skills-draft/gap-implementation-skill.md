@@ -3,6 +3,24 @@ name: gap-implementation
 description: Execute approved software gap reports in dependency-aware priority order, one task at a time, with independent verification, atomic Git commits, continuous report updates, final regression testing, and an agreed pull request strategy. Use for local repositories or GitHub projects after a gap audit.
 ---
 
+<!-- skills-review:v2:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJnYXAtaW1wbGVtZW50YXRpb24tdjItMSIsImdhcC1pbXBsZW1lbnRhdGlvbi12Mi0yIl0sIm5vdGVzIjp7ImdhcC1pbXBsZW1lbnRhdGlvbi12Mi0xIjoiIiwiZ2FwLWltcGxlbWVudGF0aW9uLXYyLTIiOiIifSwiY3VzdG9tIjoiIn0= -->
+
+## Approved review additions (version 2)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Use agreed branch and verification commands
+
+Read project-init outputs (README and AGENTS.md where present) and current Git state. Follow the agreed branch/PR strategy and actual package scripts. Run focused safe checks after each logical change and the agreed final regression; do not trigger hosted CI unless approved.
+
+### Explicit blocked-task continuation
+
+If runtime or environment verification is unavailable, record the blocker and exact unrun checks, keep status distinct from verified completion, and continue independent authorized tasks only when dependencies and risk allow.
+
+<!-- skills-review:v2:end -->
+
+
 <!-- skills-review:v1:start -->
 <!-- skills-review:state eyJzZWxlY3RlZCI6WyJnYXAtaW1wbGVtZW50YXRpb24tMSIsImdhcC1pbXBsZW1lbnRhdGlvbi0yIiwiZ2FwLWltcGxlbWVudGF0aW9uLTMiXSwibm90ZXMiOnsiZ2FwLWltcGxlbWVudGF0aW9uLTEiOiIiLCJnYXAtaW1wbGVtZW50YXRpb24tMiI6IiIsImdhcC1pbXBsZW1lbnRhdGlvbi0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
 

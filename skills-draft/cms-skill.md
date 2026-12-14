@@ -1,3 +1,16 @@
+<!-- skills-review:v2:start -->
+<!-- skills-review:state eyJzZWxlY3RlZCI6WyJjbXMtdjItMSJdLCJub3RlcyI6eyJjbXMtdjItMSI6IiJ9LCJjdXN0b20iOiIifQ== -->
+
+## Approved review additions (version 2)
+
+Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
+
+### Version conflicts and rollback tests
+
+Test draft isolation, failed publish retaining previous published content, concurrent version conflict where relevant, restore creating a new history entry, and soft-delete recovery. Verify both editor and public consumer views using the actual storage mode.
+
+<!-- skills-review:v2:end -->
+
 <!-- skills-review:v1:start -->
 <!-- skills-review:state eyJzZWxlY3RlZCI6WyJjbXMtMSIsImNtcy0yIiwiY21zLTMiXSwibm90ZXMiOnsiY21zLTEiOiIiLCJjbXMtMiI6IiIsImNtcy0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
 
