@@ -1,40 +1,7 @@
-<!-- skills-review:v2:start -->
-<!-- skills-review:state eyJzZWxlY3RlZCI6WyJkZXNpZ24tdjItMSIsImRlc2lnbi12Mi0yIl0sIm5vdGVzIjp7ImRlc2lnbi12Mi0xIjoiIiwiZGVzaWduLXYyLTIiOiIifSwiY3VzdG9tIjoiIn0= -->
-
-## Approved review additions (version 2)
-
-Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
-
-### Shared interaction primitives
-
-Reuse shared buttons, dialogs, popovers, progress/status indicators and accessible labels instead of per-feature variants. Prefer compact progressive disclosure for dense information; essential actions must work with keyboard and touch, not hover alone. Verify clipping and stacking in real scroll/modal contexts.
-
-### Avoid fake or disruptive feedback
-
-Keep demo playback controls visually distinct from normal app actions and avoid covering primary controls. Show actual outcome, errors and recovery actions; avoid toasts for every trivial click or moving layout during async updates.
-
-<!-- skills-review:v2:end -->
-
-<!-- skills-review:v1:start -->
-<!-- skills-review:state eyJzZWxlY3RlZCI6WyJkZXNpZ24tMSIsImRlc2lnbi0yIiwiZGVzaWduLTMiXSwibm90ZXMiOnsiZGVzaWduLTEiOiIiLCJkZXNpZ24tMiI6IiIsImRlc2lnbi0zIjoiIn0sImN1c3RvbSI6IiJ9 -->
-
-## Approved review additions (version 1)
-
-Apply these reviewed additions where applicable. Explicit user refinements take precedence over the corresponding suggestion. These additions supersede contradictory older defaults; reconcile the underlying sections in a later review rather than silently deleting them.
-
-### Responsive data-heavy screens
-
-Keep primary actions and row identity accessible on narrow screens; choose horizontal table scroll, responsive columns or a card view based on actual data. Never crop menus, focus indicators or important values. Preserve filters and selection intentionally across layouts.
-
-### Async actions and feedback
-
-Prevent duplicate submissions while a mutation is pending, show per-action progress and actionable errors, preserve form values on failure, confirm irreversible actions, and reflect actual persisted outcomes rather than optimistic success when correctness matters.
-
-### Permission and state checks
-
-Verify representative restricted and full-access roles, empty/loading/error/success states, keyboard focus restoration and long text at narrow and wide viewports; do not rely on color, hidden controls or a hover-only interaction for essential information.
-
-<!-- skills-review:v1:end -->
+---
+name: design
+description: Apply the shared React UI and UX design system, including themes, components, responsive layouts, accessible interactions and workflow feedback.
+---
 
 # Design System
 
@@ -256,6 +223,8 @@ Destructive bulk actions require confirmation.
 
 Do not create separate table implementations for individual modules unless the requirements genuinely differ.
 
+On narrow screens, keep row identity and primary actions accessible. Choose horizontal table scrolling, responsive columns or cards according to the data. Preserve filters and selection intentionally; never crop important values, menus or focus indicators.
+
 ---
 
 ## 8. Tabs
@@ -371,6 +340,8 @@ Use the shared InfoTip/Tooltip/Popover primitive, not an absolutely positioned c
 
 Do not use help popups for information that is already obvious.
 
+For dense information, prefer compact summaries with accessible expandable details. Essential actions must work with keyboard and touch, not hover alone.
+
 ---
 
 ## 12. Empty, Loading, Error & Success States
@@ -393,6 +364,8 @@ Use:
 
 Empty states should explain what the user can do next.
 
+For mutations, show per-action progress, prevent duplicate submissions, preserve input on recoverable failure and reflect the actual persisted outcome. Confirm irreversible actions and provide actionable recovery. Avoid moving the layout during async updates.
+
 ---
 
 ## 13. Toasts / Notifications
@@ -407,6 +380,8 @@ Support:
 - error
 
 Notifications should be concise and actionable.
+
+Avoid toasts for every trivial click.
 
 Do not use a toast as the only indication of a critical failed operation when the user needs to understand or correct the problem.
 
@@ -592,6 +567,8 @@ Module tours should:
 - avoid blocking normal work
 
 Tour popovers must respect the viewport and theme.
+
+Demo playback controls should be visually distinct from normal app actions and must not cover primary controls.
 
 ---
 
@@ -1056,6 +1033,8 @@ Keep feature-specific logic inside its feature area.
 
 Do not duplicate common dialogs, buttons, tables, form controls, empty states, or help patterns.
 
+Reuse shared popovers, progress/status indicators and accessible labels instead of per-feature variants.
+
 ---
 
 ## 37. Quality Checklist
@@ -1069,7 +1048,7 @@ Before delivery verify:
 - theme tokens
 - light mode
 - dark mode
-- responsive layouts
+- responsive layouts, including long text at narrow and wide viewports
 - intentional animation
 
 ### UX
@@ -1080,7 +1059,7 @@ Before delivery verify:
 - useful view switches with preserved filters, permissions and responsive behavior where applicable
 - command palette when approved
 - breadcrumbs where useful
-- useful empty/loading/error states
+- useful empty/loading/error/success states, including actual mutation results and recovery
 - confirmation for destructive actions
 - unsaved-change protection
 
@@ -1092,7 +1071,7 @@ Before delivery verify:
 - contrast
 - reduced motion
 - accessible dialogs/popovers
-- accessible icon buttons
+- accessible icon buttons and focus restoration
 
 ### Performance
 - efficient rendering
@@ -1103,7 +1082,7 @@ Before delivery verify:
 
 ### Security
 - no exposed secrets
-- permission-aware UI
+- permission-aware UI, verified with representative restricted and full-access roles
 - backend authorization assumptions documented
 - safe external URLs
 - validated user input
