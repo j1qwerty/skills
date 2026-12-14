@@ -1,3 +1,5 @@
+> **Version 3 is consolidated.** Use [the Version 3 library](../v3/README.md) for current skills. This V1/V2 review workspace is retained as historical input; no further suggestion round is required.
+
 # Interactive skills review
 
 ## Run locally
